@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF7F0">
+<title>ספר המתכונים שלי | My Recipe Book</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D9B9B2'/%3E%3Cpath d='M18 46V18a4 4 0 0 1 4-4h24v32H22a4 4 0 0 0-4 4 4 4 0 0 0 4 4h24' fill='none' stroke='%23796657' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --cream:#FAF7F0;--beige:#EDE4D8;--beige-2:#E2D6C5;--sage:#A8B5A0;--sage-l:#DDE3D8;--sage-d:#55654E;
+  --rose:#D9B9B2;--rose-l:#F1E3DF;--rose-d:#9A5649;--brown:#796657;--brown-d:#5C4B3F;--text:#38332E;--muted:#675B51;
+  --white:#FFFDF9;--radius:20px;--radius-s:12px;
+  --shadow:0 1px 2px rgba(56,51,46,.05),0 4px 14px rgba(56,51,46,.06);
+  --shadow-h:0 2px 4px rgba(56,51,46,.06),0 12px 28px rgba(56,51,46,.11);
+  --font-body:"Assistant","Segoe UI","Arial Hebrew",Arial,sans-serif;
+  --font-head:"Frank Ruhl Libre","David",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6;overflow-x:hidden;min-height:100vh}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;line-height:1.25;margin:0 0 .5em;color:var(--text)}
+h1{font-size:clamp(1.7rem,4vw,2.5rem)}
+h2{font-size:1.35rem}
+h3{font-size:1.08rem}
+p{margin:0 0 .8em}
+a{color:var(--brown-d)}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--sage-d);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:20px}
+.ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.22em}
+.ic.filled{fill:currentColor}
+.boot{min-height:70vh;display:grid;place-items:center;font-family:var(--font-head);font-size:1.3rem;color:var(--muted)}
+.spinner{display:inline-block;width:22px;height:22px;border:3px solid var(--beige-2);border-top-color:var(--brown);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* skip link */
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:var(--brown);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
+.skip:focus{top:10px}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:30;background:rgba(250,247,240,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--beige)}
+.header-inner{display:flex;align-items:center;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--rose);color:var(--brown-d)}
+.brand strong{font-family:var(--font-head);font-size:1.18rem;display:block;line-height:1.1}
+.brand small{display:block;color:var(--muted);font-size:.76rem;letter-spacing:.05em;direction:ltr;text-align:right}
+.top-nav{display:flex;gap:2px;margin-inline-start:auto}
+.top-nav a{padding:8px 14px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;white-space:nowrap}
+.top-nav a:hover{background:var(--beige);color:var(--text)}
+.top-nav a[aria-current="page"]{background:var(--beige);color:var(--text)}
+.admin-badge{display:inline-flex;align-items:center;gap:6px;background:var(--sage-l);color:var(--sage-d);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.85rem;text-decoration:none;white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--beige-2);background:var(--white);color:var(--text);font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;transition:background-color .2s,box-shadow .2s,transform .15s;white-space:nowrap}
+.btn:hover{background:var(--beige)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brown);border-color:var(--brown);color:#fff}
+.btn-primary:hover{background:var(--brown-d)}
+.btn-soft{background:var(--beige);border-color:transparent}
+.btn-soft:hover{background:var(--beige-2)}
+.btn-sage{background:var(--sage-l);border-color:transparent;color:var(--sage-d)}
+.btn-sage:hover{background:#cfd8c8}
+.btn-ghost{background:transparent;border-color:transparent}
+.btn-danger{color:var(--rose-d)}
+.btn-danger:hover{background:var(--rose-l)}
+.btn-danger-solid{background:var(--rose-d);border-color:var(--rose-d);color:#fff}
+.btn-danger-solid:hover{background:#80443a}
+.btn-big{min-height:52px;padding:12px 26px;font-size:1.05rem}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid transparent;background:transparent;cursor:pointer;color:var(--muted);transition:background-color .2s}
+.icon-btn:hover{background:var(--beige);color:var(--text)}
+.icon-btn[disabled]{opacity:.35;cursor:default;background:transparent}
+.link-btn{background:none;border:0;padding:0;color:var(--brown-d);text-decoration:underline;cursor:pointer;font-weight:600}
+
+/* main */
+main{padding-top:24px;padding-bottom:40px;animation:rise .35s ease both}
+.page-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.page-head h1{margin:0}
+.page-head .spacer{flex:1}
+
+/* banners */
+.banner{display:flex;gap:14px;align-items:flex-start;background:var(--white);border:1px solid var(--beige);border-inline-start:5px solid var(--sage);border-radius:var(--radius-s);padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.banner .ic{width:1.5em;height:1.5em;color:var(--sage-d);margin-top:2px}
+.banner-body{flex:1}
+.banner-body p{margin:0 0 .4em}
+.banner-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.banner.warn{border-inline-start-color:var(--rose)}
+.banner.warn .ic{color:var(--rose-d)}
+.banner.strong{background:var(--rose-l);border-color:var(--rose);border-inline-start-color:var(--rose-d)}
+.banner.info{border-inline-start-color:var(--brown)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--beige);border-radius:28px;padding:clamp(22px,5vw,46px);margin-bottom:22px}
+.hero::before{content:"";position:absolute;inset-inline-end:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:var(--rose);opacity:.45}
+.hero::after{content:"";position:absolute;inset-inline-end:110px;bottom:-90px;width:180px;height:180px;border-radius:50%;background:var(--sage);opacity:.35}
+.hero>*{position:relative;z-index:1}
+.eyebrow{color:var(--brown);font-weight:700;letter-spacing:.03em;margin-bottom:.2em}
+.search-box{display:flex;align-items:center;gap:10px;background:var(--white);border-radius:999px;padding:6px 20px;box-shadow:var(--shadow);max-width:640px;margin:14px 0 16px;border:1px solid transparent}
+.search-box:focus-within{border-color:var(--sage-d)}
+.search-box .ic{color:var(--muted)}
+.search-box input[type=search]{flex:1;min-width:0;border:0;background:transparent;font-size:1.08rem;padding:10px 0;outline:none;min-height:44px}
+.search-box input::-webkit-search-cancel-button{cursor:pointer}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+
+/* tabs & filters */
+.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--white);border:1px solid var(--beige);border-radius:999px;padding:4px;margin-bottom:12px}
+.tab{border:0;background:transparent;border-radius:999px;padding:8px 18px;min-height:40px;font-weight:700;color:var(--muted);cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--brown);color:#fff}
+.tab:hover:not([aria-pressed="true"]){background:var(--beige)}
+.filters{background:var(--white);border:1px solid var(--beige);border-radius:var(--radius-s);margin-bottom:22px}
+.filters summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}
+.filters summary::-webkit-details-marker{display:none}
+.filters summary::after{content:"▾";margin-inline-start:auto;color:var(--muted)}
+.filters[open] summary::after{content:"▴"}
+.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 16px;padding:4px 16px 16px;align-items:end}
+.field{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.95rem}
+.check{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--brown);flex:none}
+select,input[type=text],input[type=search],input[type=number],input[type=password],textarea{width:100%;border:1px solid var(--beige-2);background:var(--white);border-radius:var(--radius-s);padding:10px 12px;min-height:44px;font-size:1rem}
+textarea{min-height:90px;resize:vertical;line-height:1.5}
+select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sage);outline-offset:0;border-color:var(--sage-d)}
+[aria-invalid="true"]{border-color:var(--rose-d)!important;background:#fff7f5}
+.field-error{color:var(--rose-d);font-weight:700;font-size:.9rem;margin:4px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--sage-l);color:var(--sage-d);border:0;border-radius:999px;padding:4px 6px 4px 12px;font-weight:700;font-size:.88rem;cursor:pointer;min-height:34px}
+.chip .ic{width:1em;height:1em}
+
+/* sections */
+.section{margin:30px 0}
+.section-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.section-head h2{margin:0}
+.section-head a{margin-inline-start:auto;font-weight:600}
+.group-title{display:flex;align-items:center;gap:10px;font-size:1.1rem;color:var(--brown-d);margin:18px 0 10px}
+.group-title::after{content:"";flex:1;height:1px;background:var(--beige-2)}
+
+/* category cards */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cat-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:var(--white);border:1px solid var(--beige);border-radius:var(--radius);padding:16px;cursor:pointer;text-align:start;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;min-height:120px}
+.cat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-h)}
+.cat-ic{font-size:1.8rem;line-height:1;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--cream);margin-bottom:6px}
+.cat-card.shabbat .cat-ic{background:var(--rose-l)}
+.cat-card.weekday .cat-ic{background:var(--sage-l)}
+.cat-name{font-weight:700;font-size:1.02rem}
+.cat-count{color:var(--muted);font-size:.88rem}
+
+/* recipe cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{position:relative;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s;animation:rise .3s ease both;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-h)}
+.card-link{display:flex;flex-direction:column;color:inherit;text-decoration:none;flex:1}
+.card-link:focus-visible{outline-offset:-3px;border-radius:var(--radius)}
+.media{position:relative;aspect-ratio:4/3;background:var(--beige);display:grid;place-items:center;overflow:hidden}
+.media .ph{font-size:3rem;opacity:.85}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.media.has-img img{opacity:1}
+.media.has-img .ph{visibility:hidden}
+.card-body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-title{margin:0;font-size:1.12rem}
+.card-meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:.88rem;margin:0}
+.card-meta span{display:inline-flex;align-items:center;gap:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.tag{display:inline-flex;align-items:center;gap:4px;background:var(--cream);border:1px solid var(--beige);border-radius:999px;padding:2px 10px;font-size:.8rem;color:var(--brown-d);text-decoration:none;font-weight:600}
+a.tag:hover{background:var(--beige)}
+.badge{display:inline-block;background:var(--sage-l);color:var(--sage-d);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:800}
+.card .badge{position:absolute;top:10px;inset-inline-start:10px;box-shadow:var(--shadow)}
+.fav-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,253,249,.92);color:var(--brown);cursor:pointer;box-shadow:var(--shadow);transition:transform .2s,color .2s}
+.fav-btn:hover{transform:scale(1.08)}
+.fav-btn.on{color:var(--rose-d)}
+.card .fav-btn{position:absolute;top:8px;inset-inline-end:8px}
+.fav-btn.big{width:52px;height:52px;flex:none}
+.fav-btn.big .ic{width:1.5em;height:1.5em}
+
+/* empty states */
+.empty{text-align:center;background:var(--white);border:2px dashed var(--beige-2);border-radius:var(--radius);padding:34px 20px;color:var(--muted)}
+.empty .big-emoji{font-size:2.6rem;display:block;margin-bottom:6px}
+.empty p{max-width:520px;margin-inline:auto}
+.empty .actions-row{justify-content:center}
+.actions-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+/* recipe page */
+.recipe{background:var(--white);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+.recipe-hero{aspect-ratio:16/8;max-height:460px;width:100%}
+.recipe-inner{padding:clamp(18px,4vw,40px)}
+.recipe-title-row{display:flex;align-items:flex-start;gap:14px;justify-content:space-between}
+.recipe-title-row h1{margin:0}
+.lead{font-size:1.12rem;color:var(--muted);margin-top:10px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0;padding:0}
+.fact{background:var(--cream);border:1px solid var(--beige);border-radius:var(--radius-s);padding:8px 16px;min-width:110px}
+.fact dt{font-size:.8rem;color:var(--muted);font-weight:700}
+.fact dd{margin:0;font-weight:800;font-size:1.05rem}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0;padding:14px 0;border-block:1px solid var(--beige)}
+.recipe-body{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:34px;margin-top:10px}
+.ing-section{background:var(--cream);border-radius:var(--radius);padding:20px;align-self:start}
+.scale-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;background:var(--white);border-radius:var(--radius-s);padding:8px 10px}
+.scale-box label{font-weight:700}
+.scale-box input{width:70px;text-align:center;min-height:40px;padding:6px}
+.scale-note{font-size:.82rem;color:var(--muted);width:100%}
+.mult-btn{border:1px solid var(--beige-2);background:var(--white);border-radius:999px;padding:4px 12px;min-height:38px;font-weight:700;cursor:pointer}
+.mult-btn[aria-pressed="true"]{background:var(--brown);color:#fff;border-color:var(--brown)}
+.ing-list{list-style:none;margin:0;padding:0}
+.ing-list li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--beige-2)}
+.ing-list li:last-child{border-bottom:0}
+.ing-list .qty{font-weight:800;color:var(--brown-d);min-width:4.5em;flex:none}
+.ing-list .qty.changed{color:var(--sage-d)}
+.ing-list li.ing-sub{font-weight:800;font-family:var(--font-head);padding-top:14px;border-bottom:0}
+.step-list{list-style:none;counter-reset:st;margin:0;padding:0}
+.step-list li{counter-increment:st;position:relative;padding-inline-start:52px;margin-bottom:18px;min-height:38px}
+.step-list li::before{content:counter(st);position:absolute;inset-inline-start:0;top:-2px;width:38px;height:38px;border-radius:50%;background:var(--rose-l);color:var(--rose-d);display:grid;place-items:center;font-weight:800;font-family:var(--font-head)}
+.notes{margin-top:26px;background:var(--sage-l);border-radius:var(--radius);padding:18px 22px}
+.notes h2{color:var(--sage-d)}
+
+/* forms */
+.form-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(16px,3vw,26px);margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.form-stack{display:flex;flex-direction:column;gap:14px}
+.hint{color:var(--muted);font-size:.88rem;margin:0}
+.req{color:var(--rose-d)}
+fieldset{border:1px solid var(--beige);border-radius:var(--radius-s);padding:10px 14px 12px;margin:0 0 12px}
+legend{font-weight:800;padding:0 6px;color:var(--brown-d)}
+.check-grid{display:flex;flex-wrap:wrap;gap:4px 18px}
+.rows{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+.ing-row{display:grid;grid-template-columns:90px 110px 1fr auto;gap:8px;align-items:center;background:var(--cream);border-radius:var(--radius-s);padding:8px}
+.step-row{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:start;background:var(--cream);border-radius:var(--radius-s);padding:8px}
+.step-num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--rose-l);color:var(--rose-d);font-weight:800;margin-top:6px}
+.step-row textarea{min-height:64px}
+.row-tools{display:flex;gap:0}
+.row-tools .icon-btn{width:40px;height:40px}
+.image-field{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.image-preview{width:180px;aspect-ratio:4/3;border-radius:var(--radius-s);background:var(--beige);display:grid;place-items:center;overflow:hidden;font-size:2.2rem;color:var(--muted)}
+.image-preview img{width:100%;height:100%;object-fit:cover}
+.form-actions{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;flex-wrap:wrap;background:rgba(250,247,240,.96);padding:12px 0;border-top:1px solid var(--beige)}
+.target-box{display:flex;gap:18px;flex-wrap:wrap}
+
+/* lists (categories / admin) */
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.list-row{display:flex;align-items:center;gap:12px;background:var(--white);border-radius:var(--radius-s);padding:8px 12px;box-shadow:var(--shadow);flex-wrap:wrap}
+.list-row .cat-ic{width:44px;height:44px;font-size:1.4rem;margin:0}
+.list-row .grow{flex:1;min-width:140px}
+.list-row .name{font-weight:700}
+.lock{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-size:.82rem}
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+.icon-grid label{display:grid;place-items:center;height:48px;border-radius:12px;border:2px solid transparent;font-size:1.5rem;cursor:pointer;background:var(--cream)}
+.icon-grid input{position:absolute;opacity:0;pointer-events:none}
+.icon-grid input:checked+span{outline:none}
+.icon-grid label:has(input:checked){border-color:var(--brown);background:var(--beige)}
+.icon-grid label:has(input:focus-visible){outline:3px solid var(--sage-d)}
+
+.panel{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(16px,3vw,26px);margin-bottom:18px}
+.panel h2{display:flex;align-items:center;gap:10px}
+.meter{height:12px;border-radius:999px;background:var(--beige);overflow:hidden;margin:8px 0}
+.meter span{display:block;height:100%;background:var(--sage-d);border-radius:999px}
+.meter.high span{background:var(--rose-d)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}
+.kv dt{color:var(--muted);font-weight:600}
+.kv dd{margin:0;font-weight:700}
+.storage-note{display:flex;gap:10px;align-items:flex-start;background:var(--beige);border-radius:var(--radius-s);padding:12px 14px;font-size:.92rem;margin:0}
+.storage-note .ic{color:var(--brown);margin-top:3px}
+
+/* self test */
+table.results{width:100%;border-collapse:collapse;background:var(--white);border-radius:var(--radius-s);overflow:hidden;box-shadow:var(--shadow)}
+table.results th,table.results td{padding:10px 12px;border-bottom:1px solid var(--beige);text-align:start;vertical-align:top}
+table.results th{background:var(--beige)}
+.pass{color:var(--sage-d);font-weight:800}
+.fail{color:var(--rose-d);font-weight:800}
+.table-wrap{overflow-x:auto}
+
+/* footer */
+.site-footer{padding-bottom:30px}
+
+/* bottom nav (mobile) */
+.bottom-nav{position:fixed;inset-inline:0;bottom:0;z-index:40;display:none;justify-content:space-around;align-items:flex-end;background:var(--white);border-top:1px solid var(--beige-2);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(56,51,46,.06)}
+.bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.72rem;font-weight:700;color:var(--muted);text-decoration:none;min-height:52px;border-radius:12px}
+.bottom-nav a .ic{width:1.5em;height:1.5em}
+.bottom-nav a[aria-current="page"]{color:var(--brown-d)}
+.bottom-nav a[aria-current="page"] .ic{stroke-width:2.3}
+.bottom-nav .fab{flex:none;width:60px;height:60px;min-height:60px;border-radius:50%;background:var(--brown);color:#fff;margin:-28px 6px 4px;box-shadow:0 6px 16px rgba(92,75,63,.35);border:4px solid var(--cream)}
+.bottom-nav .fab .ic{width:1.8em;height:1.8em;stroke-width:2.4}
+
+/* toasts & modal */
+.toasts{position:fixed;inset-inline:0;bottom:22px;z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 12px}
+.toast{pointer-events:auto;background:var(--text);color:#fff;border-radius:14px;padding:12px 18px;box-shadow:var(--shadow-h);max-width:560px;font-weight:600;animation:rise .25s ease both;transition:opacity .35s}
+.toast.ok{background:var(--sage-d)}
+.toast.err{background:var(--rose-d)}
+.toast.out{opacity:0}
+dialog.modal{border:0;border-radius:24px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);background:var(--white);color:var(--text);box-shadow:0 20px 60px rgba(56,51,46,.3)}
+dialog.modal.wide{width:min(760px,calc(100vw - 24px))}
+dialog.modal::backdrop{background:rgba(56,51,46,.45)}
+.modal-inner{padding:24px;display:flex;flex-direction:column;gap:14px}
+.modal-title{margin:0;font-size:1.35rem}
+.modal-body{display:flex;flex-direction:column;gap:12px}
+.modal-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start}
+
+@media (max-width:900px){
+  .recipe-body{grid-template-columns:1fr}
+  .top-nav a{padding:8px 10px}
+}
+@media (max-width:759px){
+  body{font-size:16px;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .wrap{padding-inline:14px}
+  .top-nav,.hide-mobile{display:none!important}
+  .bottom-nav{display:flex}
+  .header-inner{min-height:58px}
+  .admin-badge{margin-inline-start:auto}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card-body{padding:10px 12px 12px}
+  .card-title{font-size:1rem}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ing-row{grid-template-columns:1fr 1fr;grid-template-areas:"a u" "n n" "t t"}
+  .ing-row .ing-amount{grid-area:a}.ing-row .ing-unit{grid-area:u}.ing-row .ing-name{grid-area:n}.ing-row .row-tools{grid-area:t;justify-content:flex-end}
+  .step-row{grid-template-columns:34px 1fr}
+  .step-row .row-tools{grid-column:1/-1;justify-content:flex-end}
+  .toasts{bottom:calc(96px + env(safe-area-inset-bottom))}
+  .form-actions{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .actions .btn{flex:1 1 auto}
+  .image-preview{width:140px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  @page{margin:1.6cm}
+  body{background:#fff;font-size:12pt;padding:0}
+  .site-header,.bottom-nav,.site-footer,.no-print,.toasts,.fav-btn,.banner,.skip,dialog{display:none!important}
+  main{padding:0;animation:none}
+  .wrap{max-width:none;padding:0}
+  .recipe{box-shadow:none;border-radius:0}
+  .recipe-inner{padding:0}
+  .recipe-hero{max-height:7cm;aspect-ratio:auto;height:7cm;border-radius:12px;margin-bottom:12px}
+  .recipe-body{grid-template-columns:1fr 2fr;gap:20px}
+  .ing-section,.notes{background:none;border:1px solid #ccc}
+  .step-list li,.ing-list li{break-inside:avoid}
+  .media img{opacity:1}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div id="shell"><div class="boot"><p><span class="spinner"></span> טוען את ספר המתכונים…</p></div></div>
+<noscript><p style="padding:20px;text-align:center">כדי להשתמש בספר המתכונים צריך לאפשר JavaScript בדפדפן.</p></noscript>
+<script type="application/json" id="general-recipes">
+{
+ "format": "my-recipe-book/general",
+ "version": 1,
+ "generatedAt": "2026-12-01T00:00:00.000Z",
+ "adminHash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+ "categories": [
+  {"id":"gc-salads","name":"סלטים","group":"shabbat","icon":"🥗","sortOrder":1,"source":"general"},
+  {"id":"gc-mains","name":"מנות עיקריות","group":"shabbat","icon":"🍗","sortOrder":2,"source":"general"},
+  {"id":"gc-sides","name":"תוספות","group":"shabbat","icon":"🍚","sortOrder":3,"source":"general"},
+  {"id":"gc-dessert","name":"מנה אחרונה","group":"shabbat","icon":"🍰","sortOrder":4,"source":"general"},
+  {"id":"gc-breakfast","name":"ארוחת בוקר","group":"weekday","icon":"🍳","sortOrder":1,"source":"general"},
+  {"id":"gc-lunch","name":"ארוחת צהריים","group":"weekday","icon":"🍲","sortOrder":2,"source":"general"},
+  {"id":"gc-dinner","name":"ארוחת ערב","group":"weekday","icon":"🥪","sortOrder":3,"source":"general"}
+ ],
+ "recipes": [
+  {"id":"g-green-salad","title":"סלט ירוק עם ויניגרט הדרים","description":"סלט רענן ופריך עם רוטב תפוזים ולימון קליל. מתאים ליד כל ארוחה.","image":"","preparationTime":15,"cookingTime":0,"servings":4,"notes":"את הרוטב אפשר להכין יום מראש ולשמור בצנצנת סגורה במקרר.","createdAt":"2026-11-20T09:00:00.000Z","updatedAt":"2026-11-20T09:00:00.000Z","source":"general","categoryIds":["gc-salads","gc-dinner"],
+   "ingredients":[{"amount":"1","unit":"ראש","name":"חסה"},{"amount":"1","unit":"","name":"מלפפון"},{"amount":"1","unit":"כוס","name":"עלי רוקט"},{"amount":"¼","unit":"כוס","name":"שקדים פרוסים, קלויים"},{"amount":"","unit":"","name":"לרוטב:"},{"amount":"3","unit":"כפות","name":"שמן זית"},{"amount":"2","unit":"כפות","name":"מיץ תפוזים טרי"},{"amount":"1","unit":"כף","name":"מיץ לימון"},{"amount":"1","unit":"כפית","name":"חרדל דיז׳ון"},{"amount":"1","unit":"כפית","name":"דבש"},{"amount":"לפי הטעם","unit":"","name":"מלח ופלפל שחור"}],
+   "steps":["שוטפים ומייבשים היטב את החסה ואת הרוקט, וקורעים לחתיכות בגודל ביס.","פורסים את המלפפון לפרוסות דקות.","שמים את כל מרכיבי הרוטב בצנצנת, סוגרים ומנערים עד שהרוטב מתאחד.","מערבבים את הירקות עם הרוטב ממש לפני ההגשה ומפזרים מעל את השקדים."]},
+  {"id":"g-roast-chicken","title":"עוף בתנור עם תפוחי אדמה ורוזמרין","description":"מנה עיקרית חגיגית ופשוטה: עוף זהוב ותפוחי אדמה רכים בתבנית אחת.","image":"","preparationTime":20,"cookingTime":75,"servings":6,"notes":"לשבת: מכסים בנייר כסף ומחממים על הפלטה. תפוחי האדמה סופגים את הרוטב ונהיים טעימים עוד יותר.","createdAt":"2026-11-21T09:00:00.000Z","updatedAt":"2026-11-21T09:00:00.000Z","source":"general","categoryIds":["gc-mains"],
+   "ingredients":[{"amount":"1","unit":"","name":"עוף שלם, חתוך ל-8 חלקים"},{"amount":"1","unit":"ק״ג","name":"תפוחי אדמה"},{"amount":"1","unit":"ראש","name":"שום, השיניים מקולפות"},{"amount":"3","unit":"ענפי","name":"רוזמרין"},{"amount":"4","unit":"כפות","name":"שמן זית"},{"amount":"1","unit":"כפית","name":"פפריקה מתוקה"},{"amount":"1½","unit":"כפיות","name":"מלח"},{"amount":"½","unit":"כפית","name":"פלפל שחור"},{"amount":"½","unit":"כוס","name":"מים"}],
+   "steps":["מחממים תנור ל-200 מעלות.","חותכים את תפוחי האדמה לרבעים ומסדרים בתבנית רחבה יחד עם שיני השום.","מערבבים את השמן, הפפריקה, המלח והפלפל, ומורחים על חלקי העוף.","מניחים את העוף מעל תפוחי האדמה, מוסיפים את ענפי הרוזמרין ויוצקים את המים לתחתית התבנית.","מכסים בנייר כסף ואופים 45 דקות. מסירים את הכיסוי ואופים עוד כ-30 דקות, עד שהעוף זהוב."]},
+  {"id":"g-rice-almonds","title":"אורז לבן עם אטריות ושקדים","description":"תוספת קלאסית, אוורירית וריחנית, שמצליחה בכל פעם.","image":"","preparationTime":5,"cookingTime":25,"servings":6,"notes":"","createdAt":"2026-11-22T09:00:00.000Z","updatedAt":"2026-11-22T09:00:00.000Z","source":"general","categoryIds":["gc-sides","gc-lunch"],
+   "ingredients":[{"amount":"2","unit":"כוסות","name":"אורז בסמטי"},{"amount":"½","unit":"כוס","name":"אטריות דקות"},{"amount":"3","unit":"כפות","name":"שמן"},{"amount":"3½","unit":"כוסות","name":"מים רותחים"},{"amount":"1½","unit":"כפיות","name":"מלח"},{"amount":"⅓","unit":"כוס","name":"שקדים פרוסים"}],
+   "steps":["שוטפים את האורז במסננת עד שהמים צלולים, ומסננים היטב.","מחממים את השמן בסיר ומטגנים את האטריות עד שהן מזהיבות.","מוסיפים את האורז ומערבבים כשתי דקות.","מוסיפים את המים הרותחים ואת המלח, מביאים לרתיחה, מכסים ומבשלים על אש נמוכה 18 דקות.","מכבים את האש ומשאירים מכוסה עוד 10 דקות. מפרידים במזלג ומפזרים מעל שקדים קלויים."]},
+  {"id":"g-marble-cake","title":"עוגת שיש בחושה","description":"עוגה ביתית בשתי שכבות צבע, בלי מיקסר. טובה לשבת וגם לבוקר עם קפה.","image":"","preparationTime":20,"cookingTime":45,"servings":12,"notes":"אפשר להחליף את מיץ התפוזים בחלב או במשקה סויה.","createdAt":"2026-11-23T09:00:00.000Z","updatedAt":"2026-11-23T09:00:00.000Z","source":"general","categoryIds":["gc-dessert","gc-breakfast"],
+   "ingredients":[{"amount":"4","unit":"","name":"ביצים"},{"amount":"1½","unit":"כוסות","name":"סוכר"},{"amount":"1","unit":"כוס","name":"שמן"},{"amount":"1","unit":"כוס","name":"מיץ תפוזים"},{"amount":"3","unit":"כוסות","name":"קמח תופח"},{"amount":"1","unit":"כפית","name":"תמצית וניל"},{"amount":"3","unit":"כפות","name":"אבקת קקאו"},{"amount":"2","unit":"כפות","name":"סוכר (לבלילה הכהה)"}],
+   "steps":["מחממים תנור ל-175 מעלות ומשמנים תבנית אינגליש קייק גדולה.","בקערה גדולה טורפים בכף את הביצים עם הסוכר, מוסיפים שמן, מיץ תפוזים ווניל ומערבבים.","מוסיפים את הקמח ומערבבים רק עד שהבלילה אחידה.","מעבירים שליש מהבלילה לקערה נפרדת ומערבבים פנימה את הקקאו ואת שתי כפות הסוכר.","יוצקים לתבנית את הבלילה הבהירה ומעליה את הכהה, ומערבבים בעדינות בסכין כמה תנועות של שמיניות.","אופים כ-45 דקות, עד שקיסם שננעץ במרכז יוצא יבש."]},
+  {"id":"g-shakshuka","title":"שקשוקה של אמצע השבוע","description":"ביצים ברוטב עגבניות חריף-מתקתק, במחבת אחת וב-30 דקות.","image":"","preparationTime":10,"cookingTime":20,"servings":4,"notes":"מגישים עם לחם טרי לניגוב. מי שאוהב חריף יכול להוסיף פלפל צ׳ילי קצוץ עם השום.","createdAt":"2026-11-24T09:00:00.000Z","updatedAt":"2026-11-24T09:00:00.000Z","source":"general","categoryIds":["gc-breakfast","gc-dinner"],
+   "ingredients":[{"amount":"2","unit":"כפות","name":"שמן זית"},{"amount":"1","unit":"","name":"בצל, קצוץ"},{"amount":"1","unit":"","name":"פלפל אדום, ברצועות"},{"amount":"3","unit":"שיני","name":"שום, פרוסות"},{"amount":"5","unit":"","name":"עגבניות בשלות, קצוצות"},{"amount":"1","unit":"כף","name":"רסק עגבניות"},{"amount":"1","unit":"כפית","name":"פפריקה מתוקה"},{"amount":"½","unit":"כפית","name":"כמון"},{"amount":"6","unit":"","name":"ביצים"},{"amount":"לפי הטעם","unit":"","name":"מלח"},{"amount":"1","unit":"חופן","name":"פטרוזיליה קצוצה"}],
+   "steps":["מחממים שמן במחבת רחבה ומטגנים את הבצל והפלפל כ-7 דקות, עד שהם מתרככים.","מוסיפים את השום ומטגנים עוד דקה.","מוסיפים עגבניות, רסק, פפריקה, כמון ומלח, ומבשלים כ-10 דקות עד שהרוטב מסמיך.","יוצרים גומות ברוטב, שוברים לתוכן את הביצים, מכסים ומבשלים 5–7 דקות, עד שהחלבון מתייצב.","מפזרים פטרוזיליה ומגישים מיד."]}
+ ]
+}
+</script>
+<script>
+'use strict';
+/* =========================================================================
+   ספר המתכונים שלי | My Recipe Book — קובץ עצמאי
+   ========================================================================= */
+// Snapshot of the document as it was loaded, before any rendering.
+// Used to build the "new version of the file" for distribution.
+const PRISTINE = document.documentElement.cloneNode(true);
+
+const DEFAULT_ADMIN_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+const GROUPS = { shabbat: 'שבת', weekday: 'יום חול' };
+const RECENT_DAYS = 30;
+const DAY = 864e5;
+const CAT_ICONS = ['🥗','🍗','🍚','🍰','🍳','🍲','🥪','🍝','🍕','🥘','🐟','🥩','🥦','🥕','🍅','🧀','🥖','🍞','🥐','🧁','🍪','🍫','🍎','🍋','🍓','🥧','🍜','🌮','🥣','🍽️','☕','🍷','🎂','🌶️','🥜','🍯'];
+const UNIT_SUGGEST = ['כוס','כוסות','כף','כפות','כפית','כפיות','גרם','ק״ג','מ״ל','ליטר','יחידה','יחידות','חבילה','קופסה','שקית','שיני','ענפי','צרור','קורט','קמצוץ','פרוסות','חופן'];
+
+/* ---------------- small helpers ---------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function nl2br(s) { return esc(s).replace(/\n/g, '<br>'); }
+function uid(prefix) { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function pad(n) { return String(n).padStart(2, '0'); }
+function todayStr() { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+function deepClone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
+function fmtDate(iso) { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' }); }
+function fmtBytes(b) { if (!b && b !== 0) return '—'; if (b < 1024 * 1024) return (b / 1024).toFixed(0) + ' KB'; if (b < 1024 ** 3) return (b / 1024 / 1024).toFixed(1) + ' MB'; return (b / 1024 ** 3).toFixed(1) + ' GB'; }
+function countLabel(n) { return n === 1 ? 'מתכון אחד' : `${n} מתכונים`; }
+function safeFileName(s) { return String(s || 'מתכון').replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, '-').slice(0, 50); }
+function formatMinutes(m) {
+  m = Math.round(Number(m)); if (!m || m <= 0) return '';
+  const h = Math.floor(m / 60), mm = m % 60;
+  if (!h) return `${mm} דק׳`;
+  const hs = h === 1 ? 'שעה' : h === 2 ? 'שעתיים' : `${h} שעות`;
+  return mm ? `${hs} ו-${mm} דק׳` : hs;
+}
+function sessionGet(k) { try { return sessionStorage.getItem(k); } catch { return null; } }
+function sessionSet(k, v) { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch { /* ignore */ } }
+function blobToDataURL(blob) { return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error); fr.readAsDataURL(blob); }); }
+function dataURLtoBlob(url) {
+  const m = /^data:([^;,]*)(;base64)?,(.*)$/s.exec(url || ''); if (!m) return null;
+  const type = m[1] || 'application/octet-stream';
+  if (!m[2]) return new Blob([decodeURIComponent(m[3])], { type });
+  const bin = atob(m[3]); const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type });
+}
+
+/* ---------------- icons (inline SVG) ---------------- */
+const ICONS = {
+  heart: 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z',
+  plus: 'M12 5v14M5 12h14',
+  search: 'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM21 21l-4.3-4.3',
+  home: 'M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
+  grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  menu: 'M4 6h16M4 12h16M4 18h16',
+  clock: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2',
+  users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+  edit: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
+  trash: 'M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6',
+  print: 'M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z',
+  copy: 'M9 9h11v11H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1',
+  share: 'M18 2a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM6 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM18 16a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4',
+  up: 'M12 19V5M5 12l7-7 7 7',
+  down: 'M12 5v14M19 12l-7 7-7-7',
+  x: 'M18 6L6 18M6 6l12 12',
+  download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',
+  upload: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12',
+  lock: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+  camera: 'M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 9a4 4 0 1 0 0 8a4 4 0 1 0 0-8z',
+  image: 'M3 3h18v18H3zM8.5 7a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3zM21 15l-5-5L5 21',
+  back: 'M5 12h14M12 5l7 7-7 7',
+  clipboard: 'M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 2h6v4H9z',
+  book: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5',
+  filter: 'M22 3H2l8 9.5V19l4 2v-8.5z',
+  shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+  check: 'M20 6L9 17l-5-5',
+  info: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 16v-5M12 8h.01',
+  alert: 'M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01',
+  database: 'M12 2c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+  file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6',
+  send: 'M22 2L11 13M22 2l-7 20-4-9-9-4z',
+  tag: 'M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8zM7 7h.01',
+};
+function icon(n, cls = '') { return `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS[n] || ''}"/></svg>`; }
+
+/* =========================================================================
+   Quantities and serving scaling
+   ========================================================================= */
+const FRAC_CHARS = { '½': 1 / 2, '⅓': 1 / 3, '⅔': 2 / 3, '¼': 1 / 4, '¾': 3 / 4, '⅕': 1 / 5, '⅖': 2 / 5, '⅗': 3 / 5, '⅘': 4 / 5, '⅙': 1 / 6, '⅚': 5 / 6, '⅛': 1 / 8, '⅜': 3 / 8, '⅝': 5 / 8, '⅞': 7 / 8 };
+const FC = Object.keys(FRAC_CHARS).join('');
+const FRAC_OUT = [[0, ''], [1 / 8, '⅛'], [1 / 4, '¼'], [1 / 3, '⅓'], [3 / 8, '⅜'], [1 / 2, '½'], [5 / 8, '⅝'], [2 / 3, '⅔'], [3 / 4, '¾'], [7 / 8, '⅞'], [1, '']];
+// mixed char fraction | mixed slash fraction | slash fraction | decimal
+const NUM_RE = new RegExp(`(\\d+(?:[.,]\\d+)?)?\\s*([${FC}])|(\\d+)\\s+(\\d+)\\s*\\/\\s*(\\d+)|(\\d+)\\s*\\/\\s*(\\d+)|(\\d+(?:[.,]\\d+)?)`, 'g');
+const HEB_LETTER = '\\u05D0-\\u05EA';
+
+function normalizeHebNumWords(s) {
+  return s
+    .replace(/(\d+)\s*ו(חצי|רבע)/g, (m, d, w) => d + (w === 'חצי' ? '½' : '¼'))
+    .replace(new RegExp(`(^|[^${HEB_LETTER}])(חצי|רבע|שליש)(?=$|[^${HEB_LETTER}])`, 'g'), (m, p, w) => p + ({ 'חצי': '½', 'רבע': '¼', 'שליש': '⅓' })[w]);
+}
+function formatQty(v) {
+  if (!isFinite(v)) return '';
+  if (v >= 100) return String(Math.round(v));
+  const whole = Math.floor(v), frac = v - whole;
+  let best = FRAC_OUT[0], bd = Infinity;
+  for (const f of FRAC_OUT) { const d = Math.abs(frac - f[0]); if (d < bd) { bd = d; best = f; } }
+  if (bd <= 0.03) {
+    let w = whole, ch = best[1];
+    if (best[0] === 1) { w += 1; ch = ''; }
+    if (w === 0 && ch) return ch;
+    if (w > 0) return `${w}${ch}`;
+  }
+  return String(Math.round(v * 100) / 100);
+}
+/** Scales every number inside an amount text. Free text stays unchanged. */
+function scaleAmount(text, factor) {
+  if (text == null) return '';
+  const s = String(text);
+  if (factor === 1 || !isFinite(factor) || factor <= 0 || !s.trim()) return s;
+  const t = normalizeHebNumWords(s);
+  let found = false;
+  let out = t.replace(NUM_RE, (m, a1, f1, m1, m2, m3, n1, d1, dec) => {
+    let v;
+    if (f1) v = (a1 ? parseFloat(a1.replace(',', '.')) : 0) + FRAC_CHARS[f1];
+    else if (m1) v = +m1 + (+m3 ? +m2 / +m3 : 0);
+    else if (n1) v = +d1 ? +n1 / +d1 : +n1;
+    else v = parseFloat(dec.replace(',', '.'));
+    if (!isFinite(v)) return m;
+    found = true;
+    return formatQty(v * factor);
+  });
+  if (!found) return s;
+  out = out.replace(new RegExp(`([\\d${FC}])\\s*[-–—]\\s*(?=[\\d${FC}])`, 'g'), '$1–');
+  return out;
+}
+
+/* =========================================================================
+   Search
+   ========================================================================= */
+const FINALS = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+function normalizeText(s) {
+  return String(s || '')
+    .replace(/[֑-ׇֽֿׁׂׅׄ]/g, '')   // niqqud & cantillation
+    .replace(/[׳״'"`]/g, '')                                       // geresh, gershayim, quotes
+    .replace(/[ךםןףץ]/g, c => FINALS[c])
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}½⅓⅔¼¾]+/gu, ' ')
+    .trim();
+}
+function recipeHaystack(r, cm) {
+  const cats = (r.categoryIds || []).map(id => cm.get(id)).filter(Boolean).map(c => c.name);
+  return ' ' + normalizeText([r.title, r.description, ...(r.ingredients || []).map(i => i.name), ...cats].join(' ')) + ' ';
+}
+function totalTime(r) { return (Number(r.preparationTime) || 0) + (Number(r.cookingTime) || 0); }
+function sortRecipes(list, sort) {
+  const a = list.slice();
+  if (sort === 'new') a.sort((x, y) => String(y.createdAt || '').localeCompare(String(x.createdAt || '')));
+  else if (sort === 'time') a.sort((x, y) => (totalTime(x) || 1e9) - (totalTime(y) || 1e9) || x.title.localeCompare(y.title, 'he'));
+  else a.sort((x, y) => String(x.title).localeCompare(String(y.title), 'he'));
+  return a;
+}
+/** p: {q, src, grp, cat, fav, recent, sort}; ctx: {cats: Map, favorites: Set, now} */
+function filterRecipes(recipes, p, ctx) {
+  const cm = ctx.cats, now = ctx.now || Date.now();
+  const words = normalizeText(p.q || '').split(' ').filter(Boolean);
+  const out = recipes.filter(r => {
+    if (p.src === 'mine' && r.source !== 'mine') return false;
+    if (p.src === 'general' && r.source !== 'general') return false;
+    const cids = (r.categoryIds || []).filter(id => cm.has(id));
+    if (p.cat && !cids.includes(p.cat)) return false;
+    if (p.grp && !cids.some(id => cm.get(id).group === p.grp)) return false;
+    if (p.fav && !(ctx.favorites && ctx.favorites.has(r.id))) return false;
+    if (p.recent && !(now - Date.parse(r.createdAt || 0) <= RECENT_DAYS * DAY)) return false;
+    if (words.length) { const hay = recipeHaystack(r, cm); if (!words.every(w => hay.includes(w))) return false; }
+    return true;
+  });
+  return sortRecipes(out, p.sort || 'alpha');
+}
+
+/* =========================================================================
+   Paste-as-text parser
+   ========================================================================= */
+const UNITS = ['כוסות', 'כוס', 'כוסית', 'כפיות', 'כפית', 'כפות', 'כף', 'גרם', 'גר׳', "גר'", 'גר', 'ג׳', "ג'", 'ק״ג', 'ק"ג', 'קג', 'קילוגרם', 'קילו', 'מ״ל', 'מ"ל', 'מל', 'מיליליטר', 'ליטרים', 'ליטר', 'יחידות', 'יחידה', 'חבילות', 'חבילה', 'שקיות', 'שקית', 'קופסאות', 'קופסות', 'קופסה', 'קופסת', 'פחיות', 'פחית', 'צרורות', 'צרור', 'שיני', 'שן', 'שיניים', 'ענפים', 'ענפי', 'ענף', 'קורט', 'קמצוץ', 'פרוסות', 'פרוסה', 'בקבוק', 'ראשי', 'ראש', 'גביעים', 'גביע', 'חופנים', 'חופן', 'קוביות', 'קוביה', 'עלים', 'עלי', 'cups', 'cup', 'tbsp', 'tsp', 'kg', 'ml', 'oz', 'lb', 'g']
+  .sort((a, b) => b.length - a.length);
+const HEB_AMT_WORDS = [['שני שליש', '⅔'], ['שלושת רבעי', '¾'], ['חצי', '½'], ['רבע', '¼'], ['שליש', '⅓'], ['אחד', '1'], ['אחת', '1'], ['שתיים', '2'], ['שניים', '2'], ['שתי', '2'], ['שני', '2'], ['שלושה', '3'], ['שלוש', '3'], ['ארבעה', '4'], ['ארבע', '4'], ['חמישה', '5'], ['חמש', '5'], ['שישה', '6'], ['שש', '6'], ['שבעה', '7'], ['שבע', '7'], ['שמונה', '8'], ['תשעה', '9'], ['תשע', '9'], ['עשרה', '10'], ['עשר', '10']];
+const AMT = `(?:\\d+(?:[.,]\\d+)?\\s*[${FC}]|[${FC}]|\\d+\\s+\\d+\\s*\\/\\s*\\d+|\\d+\\s*\\/\\s*\\d+|\\d+(?:[.,]\\d+)?)`;
+const LEAD_AMT_RE = new RegExp(`^(${AMT}(?:\\s*ו(?:חצי|רבע))?(?:\\s*[-–—]\\s*${AMT})?)(?=\\s|$|[${HEB_LETTER}])\\s*(.*)$`);
+const STEP_RE = /^(?:שלב\s*)?(\d{1,2})\s*[.)\-–:](?!\s*\d)\s*(.+)$/;
+const SECTIONS = [
+  ['ingredients', ['מצרכים', 'המצרכים', 'רכיבים', 'מרכיבים', 'החומרים', 'חומרים', 'מה צריך', 'רשימת מצרכים']],
+  ['steps', ['אופן ההכנה', 'אופן הכנה', 'הוראות הכנה', 'הוראות', 'ההכנה', 'הכנה', 'שלבי הכנה', 'שלבי ההכנה', 'דרך ההכנה', 'איך מכינים']],
+  ['notes', ['הערות', 'הערה', 'טיפים', 'טיפ', 'טיפים והערות', 'הערות וטיפים']],
+];
+function matchUnit(s) {
+  for (const u of UNITS) {
+    if (s === u || s.startsWith(u + ' ') || s.startsWith(u + ' ')) return u;
+  }
+  return '';
+}
+function parseIngredientLine(raw) {
+  const line = String(raw || '').trim();
+  if (!line) return null;
+  let m = line.match(/^(כוס|כף|כפית|קילו|ליטר)\s+ו(חצי|רבע)\s+(.+)$/);
+  if (m) return { amount: '1' + (m[2] === 'חצי' ? '½' : '¼'), unit: m[1], name: m[3].trim() };
+  let amount = '', rest = '';
+  m = line.match(LEAD_AMT_RE);
+  if (m) {
+    amount = m[1].replace(/\s+/g, ' ').trim().replace(/(\d)\s*ו(חצי|רבע)/, (x, d, w) => d + (w === 'חצי' ? '½' : '¼'));
+    rest = m[2];
+  } else {
+    for (const [w, v] of HEB_AMT_WORDS) {
+      if (line === w || line.startsWith(w + ' ')) { amount = v; rest = line.slice(w.length); break; }
+    }
+    if (!amount) {
+      const tail = line.match(/^(.{2,40}?)\s+(אחת|אחד|שתיים|שניים|שלוש|שלושה|ארבע|ארבעה)$/);
+      if (tail) { const v = HEB_AMT_WORDS.find(([w]) => w === tail[2]); return { amount: v[1], unit: '', name: tail[1].trim() }; }
+      const u = matchUnit(line);
+      if (u && line.length > u.length + 1) return { amount: '1', unit: u, name: line.slice(u.length).trim().replace(/^של\s+/, '') };
+      return null;
+    }
+  }
+  rest = rest.trim();
+  const vm = rest.match(/^ו(חצי|רבע)\s+(.*)$/);
+  if (vm) { amount += vm[1] === 'חצי' ? '½' : '¼'; rest = vm[2]; }
+  let unit = '';
+  const u = matchUnit(rest);
+  if (u) { unit = u; rest = rest.slice(u.length).trim(); }
+  rest = rest.replace(/^של\s+/, '').trim();
+  if (!rest) { if (!unit) return null; rest = unit; unit = ''; }
+  return { amount, unit, name: rest };
+}
+function detectSection(line) {
+  const t = line.replace(/[:：\s]+$/, '').trim();
+  for (const [k, words] of SECTIONS) {
+    for (const w of words) {
+      if (t === w) return k;
+      if (/[:：]\s*$/.test(line) && t.startsWith(w + ' ') && t.length <= 40) return k;
+    }
+  }
+  return null;
+}
+function detectMeta(line, res) {
+  if (line.length > 90) return false;
+  const parts = line.split('|').map(s => s.trim()).filter(Boolean);
+  let all = true;
+  for (const part of parts) {
+    let m;
+    const toMin = (num, unit) => (unit && unit.startsWith('שע')) ? Number(num) * 60 : Number(num);
+    if ((m = part.match(/^(?:זמן\s*הכנה|הכנה)\s*[:\-–]?\s*(\d+)\s*(דק|שע)?/))) res.preparationTime = toMin(m[1], m[2]);
+    else if ((m = part.match(/^זמן\s*(?:בישול|אפייה|אפיה)\s*[:\-–]?\s*(\d+)\s*(דק|שע)?/))) res.cookingTime = toMin(m[1], m[2]);
+    else if ((m = part.match(/^(?:מנות|מספר מנות|כמות)\s*[:\-–]?\s*(\d+)/)) || (m = part.match(/^(?:ל-?|כ-?)?(\d+)\s*מנות\s*$/))) res.servings = Number(m[1]);
+    else if (/^זמן\s*כולל/.test(part)) { /* derived, skip */ }
+    else all = false;
+  }
+  return all;
+}
+function parseRecipeText(text) {
+  const res = { title: '', description: '', ingredients: [], steps: [], notes: '', servings: '', preparationTime: '', cookingTime: '' };
+  const lines = String(text || '').replace(/\r/g, '').split('\n')
+    .map(l => l.replace(/\*/g, '').replace(/^#+\s*/, '').replace(/^[\s•·▪●◦○▫■□✓✔☐☑\-–—_]+/, '').replace(/_+$/, '').trim());
+  let mode = 'start';
+  const desc = [], notes = [];
+  for (const line of lines) {
+    if (!line) continue;
+    const sec = detectSection(line);
+    if (sec) { mode = sec; continue; }
+    if (detectMeta(line, res)) continue;
+    const sm = line.match(STEP_RE);
+    if (sm && mode !== 'notes') {
+      const asIng = mode === 'ingredients' ? parseIngredientLine(sm[2]) : null;
+      if (asIng) res.ingredients.push(asIng); else res.steps.push(sm[2].trim());
+      continue;
+    }
+    if (mode === 'notes') { notes.push(line); continue; }
+    if (mode === 'steps') { res.steps.push(line); continue; }
+    const ing = parseIngredientLine(line);
+    if (ing) { res.ingredients.push(ing); continue; }
+    if (mode === 'ingredients') {
+      res.ingredients.push({ amount: '', unit: '', name: line });
+      continue;
+    }
+    // start mode, free text
+    if (!res.title) { res.title = line.replace(/[:：]\s*$/, ''); continue; }
+    if (res.ingredients.length) { res.steps.push(line); continue; }
+    desc.push(line);
+  }
+  res.description = desc.join('\n');
+  res.notes = notes.join('\n');
+  return res;
+}
+
+/* =========================================================================
+   SHA-256 (WebCrypto, with a small built-in fallback for file://)
+   ========================================================================= */
+function sha256Fallback(str) {
+  const bytes = new TextEncoder().encode(str);
+  const K = [], H = [];
+  const isPrime = n => { for (let f = 2; f * f <= n; f++) if (n % f === 0) return false; return true; };
+  for (let n = 2, c = 0; c < 64; n++) {
+    if (!isPrime(n)) continue;
+    if (c < 8) H[c] = (Math.pow(n, 1 / 2) % 1) * 4294967296 | 0;
+    K[c++] = (Math.pow(n, 1 / 3) % 1) * 4294967296 | 0;
+  }
+  const l = bytes.length, total = ((l + 9 + 63) >> 6) << 6;
+  const buf = new Uint8Array(total); buf.set(bytes); buf[l] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(total - 8, Math.floor(l * 8 / 4294967296)); dv.setUint32(total - 4, (l * 8) >>> 0);
+  const w = new Int32Array(64);
+  const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let off = 0; off < total; off += 64) {
+    for (let i = 0; i < 16; i++) w[i] = dv.getInt32(off + i * 4);
+    for (let i = 16; i < 64; i++) {
+      const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+      const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+  }
+  return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+}
+async function sha256Hex(str) {
+  try {
+    if (window.isSecureContext && window.crypto && crypto.subtle) {
+      const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(d)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+  } catch { /* fall through to the built-in implementation */ }
+  return sha256Fallback(str);
+}
+async function verifyAdminCode(code, hash) { return (await sha256Hex(String(code || '').trim())) === hash; }
+
+/* =========================================================================
+   Storage backends: IndexedDB → localStorage → memory
+   ========================================================================= */
+const STORE_NAMES = ['recipes', 'categories', 'images', 'meta'];
+const clone = v => (typeof structuredClone === 'function' ? structuredClone(v) : v);
+class MemoryStore {
+  constructor() { this.kind = 'memory'; this.d = {}; STORE_NAMES.forEach(s => { this.d[s] = new Map(); }); }
+  async getAll(s) { return [...this.d[s].values()].map(clone); }
+  async get(s, k) { const v = this.d[s].get(k); return v === undefined ? undefined : clone(v); }
+  async put(s, v) { this.d[s].set(v.id, clone(v)); }
+  async delete(s, k) { this.d[s].delete(k); }
+}
+class IDBStore {
+  static open() {
+    return new Promise((resolve, reject) => {
+      let req;
+      const timer = setTimeout(() => reject(new Error('timeout')), 5000);
+      try { req = indexedDB.open('my-recipe-book', 1); } catch (e) { clearTimeout(timer); reject(e); return; }
+      req.onupgradeneeded = () => { const db = req.result; STORE_NAMES.forEach(s => { if (!db.objectStoreNames.contains(s)) db.createObjectStore(s, { keyPath: 'id' }); }); };
+      req.onsuccess = () => { clearTimeout(timer); resolve(new IDBStore(req.result)); };
+      req.onerror = (e) => { clearTimeout(timer); if (e && e.preventDefault) e.preventDefault(); reject(req.error || new Error('idb error')); };
+      req.onblocked = () => { clearTimeout(timer); reject(new Error('blocked')); };
+    });
+  }
+  constructor(db) { this.db = db; this.kind = 'idb'; }
+  tx(s, mode, fn) {
+    return new Promise((resolve, reject) => {
+      let t;
+      try { t = this.db.transaction(s, mode); } catch (e) { reject(e); return; }
+      const r = fn(t.objectStore(s));
+      t.oncomplete = () => resolve(r ? r.result : undefined);
+      t.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); reject(t.error || new Error('tx error')); };
+      t.onabort = () => reject(t.error || new Error('אין מספיק מקום פנוי בדפדפן'));
+    });
+  }
+  getAll(s) { return this.tx(s, 'readonly', st => st.getAll()); }
+  get(s, k) { return this.tx(s, 'readonly', st => st.get(k)); }
+  put(s, v) { return this.tx(s, 'readwrite', st => st.put(v)); }
+  delete(s, k) { return this.tx(s, 'readwrite', st => st.delete(k)); }
+}
+class LSStore {
+  static available() { try { localStorage.setItem('mrb:probe', '1'); localStorage.removeItem('mrb:probe'); return true; } catch { return false; } }
+  constructor() { this.kind = 'ls'; }
+  _load(s) { try { return JSON.parse(localStorage.getItem('mrb:' + s) || '{}') || {}; } catch { return {}; } }
+  _save(s, o) {
+    try { localStorage.setItem('mrb:' + s, JSON.stringify(o)); }
+    catch { throw new Error('אין מספיק מקום באחסון של הדפדפן. כדאי לגבות ולמחוק תמונות גדולות.'); }
+  }
+  async getAll(s) { return Object.values(this._load(s)); }
+  async get(s, k) { return this._load(s)[k]; }
+  async put(s, v) {
+    if (s === 'images' && v.blob) v = { id: v.id, dataUrl: await blobToDataURL(v.blob) };
+    if (s === 'meta' && v.value && typeof v.value === 'object' && !Array.isArray(v.value)) v = { id: v.id, value: stripBlobs(v.value) };
+    const o = this._load(s); o[v.id] = v; this._save(s, o);
+  }
+  async delete(s, k) { const o = this._load(s); delete o[k]; this._save(s, o); }
+}
+function stripBlobs(o) { const c = {}; for (const k in o) { if (!(o[k] instanceof Blob)) c[k] = o[k]; } return c; }
+
+/* Repository: all personal-data logic, independent of the UI (used by self tests too). */
+function makeRepo(store) {
+  const repo = {
+    store,
+    async getMeta(k, def) { const m = await store.get('meta', k); return m && m.value !== undefined && m.value !== null ? m.value : def; },
+    async setMeta(k, v) { await store.put('meta', { id: k, value: v }); },
+    async touch() { await repo.setMeta('lastChangeAt', new Date().toISOString()); },
+    async listRecipes() { return (await store.getAll('recipes')) || []; },
+    async saveRecipe(r) {
+      const now = new Date().toISOString();
+      const rec = sanitizeRecipe({ ...r, source: 'mine', updatedAt: now, createdAt: r.createdAt || now });
+      await store.put('recipes', rec); await repo.touch(); return rec;
+    },
+    async deleteRecipe(id) {
+      const r = await store.get('recipes', id);
+      if (r && r.image && !String(r.image).startsWith('data:')) await store.delete('images', r.image);
+      await store.delete('recipes', id);
+      const fav = await repo.getFavorites();
+      if (fav.includes(id)) await repo.setFavorites(fav.filter(x => x !== id));
+      await repo.touch();
+    },
+    async listCategories() { return ((await store.getAll('categories')) || []).filter(c => c.id !== '_'); },
+    async saveCategory(c) { const cat = { ...c, source: 'mine' }; await store.put('categories', cat); await repo.touch(); return cat; },
+    /** Deletes only the category; recipes stay and just lose that tag. */
+    async deleteCategory(id) {
+      await store.delete('categories', id);
+      for (const r of await repo.listRecipes()) {
+        if ((r.categoryIds || []).includes(id)) { r.categoryIds = r.categoryIds.filter(x => x !== id); await store.put('recipes', r); }
+      }
+      await repo.touch();
+    },
+    async getFavorites() { return (await repo.getMeta('favorites', [])).slice(); },
+    async setFavorites(a) { await repo.setMeta('favorites', [...new Set(a)]); },
+    async toggleFavorite(id) {
+      const f = await repo.getFavorites(); const i = f.indexOf(id);
+      if (i >= 0) f.splice(i, 1); else f.push(id);
+      await repo.setFavorites(f); return i < 0;
+    },
+    async putImage(blob) { const id = uid('img-'); await store.put('images', { id, blob }); return id; },
+    async imageDataUrl(key) {
+      if (!key) return '';
+      if (String(key).startsWith('data:')) return key;
+      const im = await store.get('images', key);
+      if (!im) return '';
+      return im.blob ? await blobToDataURL(im.blob) : (im.dataUrl || '');
+    },
+    /** onlyIds: export just those recipes (single-recipe sharing). */
+    async exportData(onlyIds) {
+      let recipes = await repo.listRecipes();
+      if (onlyIds) recipes = recipes.filter(r => onlyIds.includes(r.id));
+      const out = [];
+      for (const r of recipes) out.push({ ...r, image: await repo.imageDataUrl(r.image) });
+      let cats = await repo.listCategories();
+      if (onlyIds) { const used = new Set(out.flatMap(r => r.categoryIds || [])); cats = cats.filter(c => used.has(c.id)); }
+      return {
+        format: onlyIds ? 'my-recipe-book/recipe' : 'my-recipe-book/backup', formatVersion: 1,
+        exportedAt: new Date().toISOString(), recipes: out, categories: cats,
+        favorites: onlyIds ? [] : await repo.getFavorites(),
+      };
+    },
+    /** Imports without duplicates: by id, and for records without an id, by title. */
+    async importData(obj, opts = {}) {
+      if (!obj || !Array.isArray(obj.recipes)) throw new Error('הקובץ שנבחר אינו גיבוי או מתכון של ספר המתכונים.');
+      const existing = await repo.listRecipes();
+      const ids = new Set(existing.map(r => r.id));
+      const titles = new Set(existing.map(r => normalizeText(r.title)));
+      const exCats = await repo.listCategories();
+      const catIds = new Set(exCats.map(c => c.id));
+      const catKeys = new Map(exCats.map(c => [normalizeText(c.name) + '|' + c.group, c.id]));
+      const knownGeneralCats = opts.generalCategoryIds || new Set();
+      const catMapping = {};
+      let catsAdded = 0, added = 0, skipped = 0;
+      for (const c of obj.categories || []) {
+        if (!c || !c.name) continue;
+        if (c.source === 'general' || knownGeneralCats.has(c.id)) continue;
+        if (c.id && catIds.has(c.id)) continue;
+        const key = normalizeText(c.name) + '|' + (c.group || 'weekday');
+        if (catKeys.has(key)) { if (c.id) catMapping[c.id] = catKeys.get(key); continue; }
+        const nc = { id: c.id || uid('c-'), name: String(c.name), group: c.group || 'weekday', icon: c.icon || '🍽️', sortOrder: Number(c.sortOrder) || 99, source: 'mine' };
+        await store.put('categories', nc); catIds.add(nc.id); catKeys.set(key, nc.id); catsAdded++;
+      }
+      const idMap = {};
+      for (const r0 of obj.recipes) {
+        if (!r0 || !String(r0.title || '').trim()) { skipped++; continue; }
+        let id = r0.id ? String(r0.id) : '';
+        if (id.startsWith('g-')) id = 'r-' + id;  // a shared general recipe becomes a personal one
+        const dup = id ? ids.has(id) : titles.has(normalizeText(r0.title));
+        if (dup) { skipped++; if (r0.id) idMap[r0.id] = id; continue; }
+        if (!id) id = uid('r-');
+        const rec = sanitizeRecipe({ ...r0, id, source: 'mine' });
+        rec.categoryIds = rec.categoryIds.map(c => catMapping[c] || c);
+        if (rec.image && String(rec.image).startsWith('data:')) {
+          const blob = dataURLtoBlob(rec.image);
+          rec.image = blob ? await repo.putImage(blob) : '';
+        } else rec.image = '';
+        await store.put('recipes', rec);
+        ids.add(id); titles.add(normalizeText(rec.title)); if (r0.id) idMap[r0.id] = id; added++;
+      }
+      if (Array.isArray(obj.favorites) && obj.favorites.length) {
+        const fav = await repo.getFavorites();
+        await repo.setFavorites([...fav, ...obj.favorites.map(f => idMap[f] || f)]);
+      }
+      if (added || catsAdded) await repo.touch();
+      return { added, skipped, catsAdded };
+    },
+  };
+  return repo;
+}
+function sanitizeRecipe(r) {
+  const num = v => (v === '' || v == null || isNaN(Number(v))) ? null : Number(v);
+  return {
+    id: String(r.id || uid('r-')),
+    title: String(r.title || '').trim(),
+    description: String(r.description || ''),
+    image: r.image ? String(r.image) : '',
+    preparationTime: num(r.preparationTime),
+    cookingTime: num(r.cookingTime),
+    servings: num(r.servings),
+    notes: String(r.notes || ''),
+    createdAt: r.createdAt || new Date().toISOString(),
+    updatedAt: r.updatedAt || r.createdAt || new Date().toISOString(),
+    source: r.source === 'general' ? 'general' : 'mine',
+    categoryIds: [...new Set((Array.isArray(r.categoryIds) ? r.categoryIds : []).map(String))],
+    ingredients: (Array.isArray(r.ingredients) ? r.ingredients : [])
+      .map(i => typeof i === 'string' ? { amount: '', unit: '', name: i } : { amount: String(i.amount ?? '').trim(), unit: String(i.unit ?? '').trim(), name: String(i.name ?? '').trim() })
+      .filter(i => i.name || i.amount),
+    steps: (Array.isArray(r.steps) ? r.steps : []).map(s => String(typeof s === 'string' ? s : (s && s.text) || '').trim()).filter(Boolean),
+  };
+}
+/** A copy of any recipe (general or personal) as a new personal recipe with a new id. */
+async function copyToMine(repo, r, titleSuffix = '') {
+  const c = deepClone(r);
+  c.id = uid('r-'); c.source = 'mine'; c.createdAt = new Date().toISOString(); c.title = r.title + titleSuffix;
+  if (r.image) {
+    let blob = null;
+    if (String(r.image).startsWith('data:')) blob = dataURLtoBlob(r.image);
+    else { const im = await repo.store.get('images', r.image); if (im) blob = im.blob || dataURLtoBlob(im.dataUrl); }
+    c.image = blob ? await repo.putImage(blob) : '';
+  }
+  return repo.saveRecipe(c);
+}
+
+/* =========================================================================
+   General (shared) data embedded in the file
+   ========================================================================= */
+function readEmbeddedGeneral() {
+  const el = document.getElementById('general-recipes');
+  let d = null;
+  try { d = JSON.parse(el ? el.textContent : 'null'); } catch { d = null; }
+  if (!d || typeof d !== 'object') d = {};
+  return {
+    format: 'my-recipe-book/general', version: Number(d.version) || 1, generatedAt: d.generatedAt || '',
+    adminHash: d.adminHash || DEFAULT_ADMIN_HASH,
+    categories: Array.isArray(d.categories) ? d.categories : [],
+    recipes: (Array.isArray(d.recipes) ? d.recipes : []).map(r => sanitizeRecipe({ ...r, source: 'general' })),
+  };
+}
+/** Builds a full copy of this file with an updated general-recipes block. */
+function buildFileHtml(data) {
+  const doc = PRISTINE.cloneNode(true);
+  const block = doc.querySelector('#general-recipes');
+  block.textContent = '\n' + JSON.stringify(data, null, 1).replace(/</g, '\\u003c') + '\n';
+  return '<!DOCTYPE html>\n' + doc.outerHTML;
+}
+
+/* =========================================================================
+   Images
+   ========================================================================= */
+function canvasToBlob(c, type, q) { return new Promise(res => { try { c.toBlob(b => res(b), type, q); } catch { res(null); } }); }
+function loadImgEl(blob) {
+  return new Promise((res, rej) => { const url = URL.createObjectURL(blob); const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('לא הצלחנו לקרוא את קובץ התמונה')); im.src = url; });
+}
+async function processImage(file, maxDim = 1600, quality = 0.8) {
+  let src, w, h, bmp = null;
+  try {
+    bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    src = bmp; w = bmp.width; h = bmp.height;
+  } catch {
+    src = await loadImgEl(file); w = src.naturalWidth; h = src.naturalHeight;
+  }
+  const scale = Math.min(1, maxDim / Math.max(w, h));
+  const cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+  const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+  c.getContext('2d').drawImage(src, 0, 0, cw, ch);
+  if (bmp && bmp.close) bmp.close();
+  let blob = await canvasToBlob(c, 'image/webp', quality);
+  if (!blob || blob.type !== 'image/webp') blob = await canvasToBlob(c, 'image/jpeg', quality);
+  if (!blob) throw new Error('לא הצלחנו לעבד את התמונה');
+  return blob;
+}
+const imgUrlCache = new Map();
+async function imageUrlFor(r) {
+  if (!r || !r.image) return null;
+  if (String(r.image).startsWith('data:')) return r.image;
+  if (imgUrlCache.has(r.image)) return imgUrlCache.get(r.image);
+  const im = await S.store.get('images', r.image);
+  if (!im) return null;
+  const url = im.blob ? URL.createObjectURL(im.blob) : im.dataUrl;
+  imgUrlCache.set(r.image, url);
+  return url;
+}
+function hydrateImages(root) {
+  const map = new Map(allRecipes().map(r => [r.id, r]));
+  $$('img[data-img]', root).forEach(async img => {
+    const url = await imageUrlFor(map.get(img.dataset.img)).catch(() => null);
+    const media = img.closest('.media');
+    if (url) { img.onload = () => media && media.classList.add('has-img'); img.src = url; }
+    else img.remove();
+  });
+}
+
+/* =========================================================================
+   App state
+   ========================================================================= */
+const S = {
+  store: null, repo: null, generalBase: null, general: null, generalDraft: null, pendingRebase: null,
+  mine: [], myCats: [], fav: new Set(), admin: false, route: { view: 'home', params: {} },
+  storageEst: null, backupDue: false, restoreDismissed: false, dismissed: new Set(), scale: null,
+};
+let F = null;                // recipe form state
+let currentHash = location.hash;
+let draftTimer = null;
+
+function genCats() { return (S.general.categories || []).map(c => ({ ...c, source: 'general' })); }
+function allCats() { return sortCats([...genCats(), ...S.myCats.map(c => ({ ...c, source: 'mine' }))]); }
+function sortCats(list) { return list.slice().sort((a, b) => (a.source === b.source ? 0 : a.source === 'general' ? -1 : 1) || (a.sortOrder || 0) - (b.sortOrder || 0) || a.name.localeCompare(b.name, 'he')); }
+function catMap() { return new Map(allCats().map(c => [c.id, c])); }
+function allRecipes() { return [...S.mine, ...S.general.recipes.map(r => ({ ...r, source: 'general' }))]; }
+function findRecipe(id) { return allRecipes().find(r => r.id === id) || null; }
+function groupOrder(cats) {
+  const custom = [...new Set(cats.map(c => c.group).filter(g => g && !GROUPS[g]))].sort((a, b) => a.localeCompare(b, 'he'));
+  return ['shabbat', 'weekday', ...custom];
+}
+function groupLabel(g) { return GROUPS[g] || g; }
+function imgSettings() { return S.store.kind === 'ls' ? { max: 800, q: 0.6 } : { max: 1600, q: 0.8 }; }
+
+async function reloadMine() {
+  S.mine = (await S.repo.listRecipes()).map(r => ({ ...r, source: 'mine' }));
+  S.myCats = await S.repo.listCategories();
+  S.fav = new Set(await S.repo.getFavorites());
+}
+async function saveGeneralDraft() {
+  const now = new Date().toISOString();
+  S.generalDraft = { ...(S.generalDraft || {}), baseVersion: S.generalBase.version, data: S.general, changedAt: now };
+  await S.repo.setMeta('generalDraft', S.generalDraft);
+}
+function generalHasUnpublished() { return !!(S.generalDraft && (!S.generalDraft.exportedAt || S.generalDraft.changedAt > S.generalDraft.exportedAt)); }
+
+/* =========================================================================
+   UI primitives: toast, modal, download, clipboard
+   ========================================================================= */
+function toast(msg, kind = 'ok') {
+  const box = $('#toasts'); if (!box) return;
+  const t = document.createElement('div'); t.className = 'toast ' + kind; t.textContent = msg;
+  box.append(t);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 400); }, kind === 'err' ? 5500 : 3400);
+}
+/** actions: [{label, value, kind, autofocus}] — first is the default (Enter). validate(value, dlg) may keep it open. */
+function modal({ title, html = '', actions = [{ label: 'סגירה', value: 'ok', kind: 'btn-primary' }], init, validate, wide }) {
+  return new Promise(resolve => {
+    const dlg = $('#modal');
+    if (dlg.open) dlg.close();
+    dlg.className = 'modal' + (wide ? ' wide' : '');
+    dlg.innerHTML = `<form method="dialog" class="modal-inner" novalidate>
+      <h2 class="modal-title" id="modal-title">${esc(title)}</h2>
+      <div class="modal-body">${html}</div>
+      <div class="modal-actions">${actions.map(a => `<button type="submit" value="${esc(a.value)}" class="btn ${a.kind || ''}" ${a.autofocus ? 'autofocus' : ''}>${esc(a.label)}</button>`).join('')}</div>
+    </form>`;
+    dlg.setAttribute('aria-labelledby', 'modal-title');
+    const form = $('form', dlg);
+    let last = null, done = false;
+    $$('button[type=submit]', form).forEach(b => b.addEventListener('click', () => { last = b.value; }));
+    const finish = v => { if (done) return; done = true; if (dlg.open) dlg.close(); resolve(v); };
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const v = (e.submitter && e.submitter.value) || last || actions[0].value;
+      last = null;
+      if (v !== 'cancel' && validate) {
+        let ok = false;
+        try { ok = await validate(v, dlg); } catch (err) { toast(err.message || String(err), 'err'); ok = false; }
+        if (!ok) return;
+      }
+      finish(v);
+    });
+    dlg.oncancel = e => { e.preventDefault(); finish(null); };
+    dlg.showModal();
+    if (init) init(dlg);
+  });
+}
+async function confirmDialog(title, message, okLabel = 'אישור', danger = false) {
+  const v = await modal({
+    title, html: `<p>${message}</p>`,
+    actions: [{ label: okLabel, value: 'ok', kind: danger ? 'btn-danger-solid' : 'btn-primary' }, { label: 'ביטול', value: 'cancel', kind: 'btn-soft', autofocus: danger }],
+  });
+  return v === 'ok';
+}
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = name; a.rel = 'noopener';
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+async function copyText(t) {
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(t); return true; } } catch { /* fallback below */ }
+  const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.append(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; }
+  ta.remove(); return ok;
+}
+function pickFile(accept, capture) {
+  return new Promise(resolve => {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = accept;
+    if (capture) inp.setAttribute('capture', capture);
+    inp.style.display = 'none';
+    inp.addEventListener('change', () => { resolve(inp.files && inp.files[0] || null); inp.remove(); });
+    document.body.append(inp); inp.click();
+  });
+}
+
+/* =========================================================================
+   Shell & router
+   ========================================================================= */
+function renderShell() {
+  $('#shell').innerHTML = `
+  <button type="button" class="skip" data-action="skip">דילוג לתוכן הראשי</button>
+  <header class="site-header no-print">
+    <div class="wrap header-inner">
+      <a href="#/" class="brand" aria-label="ספר המתכונים שלי – דף הבית"><span class="brand-mark">${icon('book')}</span><span><strong>ספר המתכונים שלי</strong><small>My Recipe Book</small></span></a>
+      <nav class="top-nav" aria-label="ניווט ראשי">
+        <a href="#/" data-nav="home">דף הבית</a>
+        <a href="#/favorites" data-nav="favorites">מועדפים</a>
+        <a href="#/categories" data-nav="categories">קטגוריות</a>
+        <a href="#/backup" data-nav="backup">גיבוי והגדרות</a>
+      </nav>
+      <span id="admin-slot"></span>
+      <a href="#/new" class="btn btn-primary hide-mobile">${icon('plus')} מתכון חדש</a>
+    </div>
+  </header>
+  <main id="view" class="wrap" tabindex="-1"></main>
+  <footer class="site-footer wrap no-print">
+    <p class="storage-note">${icon('lock')}<span>המתכונים שלך נשמרים בדפדפן הזה, במכשיר הזה. מחיקת נתוני הגלישה או מעבר לדפדפן אחר ימחקו אותם. כדאי לשמור גיבוי. <a href="#/backup">לגיבוי ושחזור</a></span></p>
+  </footer>
+  <nav class="bottom-nav no-print" aria-label="ניווט ראשי (טלפון)">
+    <a href="#/" data-nav="home">${icon('home')}<span>בית</span></a>
+    <a href="#/categories" data-nav="categories">${icon('grid')}<span>קטגוריות</span></a>
+    <a href="#/new" class="fab" aria-label="מתכון חדש" data-nav="new">${icon('plus')}</a>
+    <a href="#/favorites" data-nav="favorites">${icon('heart')}<span>מועדפים</span></a>
+    <a href="#/backup" data-nav="backup">${icon('menu')}<span>הגדרות</span></a>
+  </nav>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <dialog id="modal" class="modal"></dialog>`;
+  updateAdminSlot();
+}
+function updateAdminSlot() {
+  const slot = $('#admin-slot'); if (!slot) return;
+  slot.innerHTML = S.admin ? `<a class="admin-badge" href="#/admin">${icon('shield')} מצב מנהל</a>` : '';
+}
+function updateNav() {
+  const v = S.route.view;
+  const key = v === 'recipe' || v === 'edit' ? '' : v;
+  $$('[data-nav]').forEach(a => { if (a.dataset.nav === key) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+}
+function parseRoute() {
+  const h = location.hash || '#/';
+  if (/^#selftest/.test(h)) return { view: 'selftest', params: {} };
+  const raw = h.replace(/^#\/?/, '');
+  const qi = raw.indexOf('?');
+  const path = qi >= 0 ? raw.slice(0, qi) : raw, qs = qi >= 0 ? raw.slice(qi + 1) : '';
+  const params = Object.fromEntries(new URLSearchParams(qs));
+  const parts = path.split('/').filter(Boolean).map(p => { try { return decodeURIComponent(p); } catch { return p; } });
+  return { view: parts[0] || 'home', id: parts[1], params };
+}
+const VIEWS = {};
+async function render(opts = {}) {
+  S.route = parseRoute();
+  currentHash = location.hash;
+  if (S.route.view !== 'new' && S.route.view !== 'edit') F = null;
+  const fn = VIEWS[S.route.view] || viewNotFound;
+  try { await fn(); }
+  catch (e) { $('#view').innerHTML = `<div class="empty"><span class="big-emoji">😕</span><p>משהו השתבש בהצגת הדף: ${esc(e.message || e)}</p><a class="btn btn-primary" href="#/">חזרה לדף הבית</a></div>`; }
+  updateNav();
+  if (!opts.keepScroll) window.scrollTo(0, 0);
+  if (opts.focus) { const v = $('#view'); if (v) v.focus({ preventScroll: true }); }
+}
+window.addEventListener('hashchange', async () => {
+  if (F && F.dirty && location.hash !== currentHash) {
+    const target = location.hash;
+    history.replaceState(null, '', currentHash || '#/');
+    const ok = await confirmDialog('לצאת בלי לשמור?', 'יש בטופס שינויים שעדיין לא נשמרו. אם יוצאים עכשיו, הם יימחקו.', 'יציאה בלי שמירה', true);
+    if (!ok) return;
+    F.dirty = false;
+    await S.repo.setMeta('formDraft', null);
+    location.hash = target;
+    return;
+  }
+  render({ focus: true });
+});
+window.addEventListener('beforeunload', e => { if (F && F.dirty) { e.preventDefault(); e.returnValue = ''; } });
+function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
+
+/* =========================================================================
+   Banners
+   ========================================================================= */
+function banner(key, kind, ic, html, actions = '') {
+  if (S.dismissed.has(key)) return '';
+  return `<div class="banner ${kind}" data-banner="${key}">${icon(ic)}<div class="banner-body">${html}${actions ? `<div class="banner-actions">${actions}</div>` : ''}</div>
+    <button type="button" class="icon-btn" data-action="dismiss" data-key="${key}" aria-label="סגירת ההודעה">${icon('x')}</button></div>`;
+}
+function bannersHtml() {
+  let h = '';
+  if (S.store.kind === 'memory') {
+    h += banner('nostore', 'strong', 'alert', '<p><strong>הדפדפן הזה לא מאפשר לשמור נתונים מהקובץ.</strong> אפשר לעיין במתכונים, אבל מה שתוסיפו יימחק כשתסגרו את הדף. נסו לפתוח את הקובץ בדפדפן אחר (Chrome או Edge), או לצאת ממצב גלישה פרטית.</p>');
+  } else if (S.store.kind === 'ls') {
+    h += banner('lsmode', 'warn', 'info', '<p><strong>שמירה במצב מצומצם.</strong> הדפדפן לא מאפשר מסד נתונים מלא בפתיחה מקובץ, ולכן המתכונים נשמרים באחסון קטן יותר והתמונות נשמרות בגודל מוקטן. כדאי לגבות לעיתים קרובות.</p>');
+  }
+  if (S.admin && S.general.adminHash === DEFAULT_ADMIN_HASH) {
+    h += banner('defcode', 'strong', 'shield', '<p><strong>קוד המנהל הוא עדיין קוד ברירת המחדל (1234).</strong> מומלץ מאוד להחליף אותו עכשיו.</p>', `<a class="btn btn-primary" href="#/admin">החלפת הקוד</a>`);
+  }
+  if (S.admin && generalHasUnpublished()) {
+    h += banner('unpub', 'info', 'file', '<p>יש שינויים במתכונים הכלליים שעדיין לא נכללו בקובץ. כדי שכולם יקבלו אותם, צרו גרסה חדשה של הקובץ ושלחו אותה.</p>', `<a class="btn btn-sage" href="#/admin">ליצירת גרסה חדשה</a>`);
+  }
+  if (!S.mine.length && !S.restoreDismissed && S.store.kind !== 'memory') {
+    h += banner('restore', 'info', 'upload', '<p><strong>לא נמצאו כאן מתכונים אישיים.</strong> אם עברתם לגרסה חדשה של הקובץ, לדפדפן אחר או למכשיר אחר, אפשר לשחזר את המתכונים מקובץ גיבוי.</p>',
+      `<button type="button" class="btn btn-primary" data-action="restore">${icon('upload')} שחזור מגיבוי</button><button type="button" class="btn btn-ghost" data-action="restore-dismiss">אני מתחיל/ה ספר חדש</button>`);
+  }
+  if (S.backupDue) {
+    h += banner('backup', 'info', 'download', '<p>עבר יותר מחודש מאז הגיבוי האחרון, ונוספו שינויים מאז. גיבוי קצר ישמור על המתכונים שלך.</p>',
+      `<button type="button" class="btn btn-sage" data-action="export-backup">${icon('download')} גיבוי עכשיו</button><button type="button" class="btn btn-ghost" data-action="snooze-backup">תזכירו לי בעוד שבוע</button>`);
+  }
+  if (S.storageEst && S.storageEst.quota && S.storageEst.usage / S.storageEst.quota > 0.8) {
+    h += banner('full', 'warn', 'alert', `<p><strong>המקום באחסון הדפדפן עומד להיגמר</strong> (${fmtBytes(S.storageEst.usage)} מתוך ${fmtBytes(S.storageEst.quota)}). כדאי לגבות ולהסיר תמונות שאין בהן צורך.</p>`);
+  }
+  return h;
+}
+
+/* =========================================================================
+   Cards
+   ========================================================================= */
+function favBtn(id, big) {
+  const on = S.fav.has(id);
+  return `<button type="button" class="fav-btn ${on ? 'on' : ''} ${big ? 'big' : ''}" data-action="fav" data-id="${esc(id)}" aria-pressed="${on}" aria-label="${on ? 'הסרה מהמועדפים' : 'הוספה למועדפים'}">${icon('heart', on ? 'filled' : '')}</button>`;
+}
+function cardHtml(r, cm) {
+  const cats = (r.categoryIds || []).map(id => cm.get(id)).filter(Boolean);
+  const total = totalTime(r);
+  const ph = (cats[0] && cats[0].icon) || '🍽️';
+  const img = r.image ? (String(r.image).startsWith('data:') ? `<img src="${esc(r.image)}" alt="" onload="this.parentNode.classList.add('has-img')">` : `<img data-img="${esc(r.id)}" alt="">`) : '';
+  return `<article class="card">
+    <a class="card-link" href="#/recipe/${encodeURIComponent(r.id)}">
+      <div class="media">${img}<span class="ph" aria-hidden="true">${ph}</span></div>
+      <div class="card-body">
+        <h3 class="card-title">${esc(r.title)}</h3>
+        ${total || r.servings ? `<p class="card-meta">${total ? `<span>${icon('clock')}<span class="sr-only">זמן כולל:</span> ${formatMinutes(total)}</span>` : ''}${r.servings ? `<span>${icon('users')} ${esc(r.servings)} מנות</span>` : ''}</p>` : ''}
+        ${cats.length ? `<p class="tags">${cats.slice(0, 3).map(c => `<span class="tag">${esc(c.name)}</span>`).join('')}</p>` : ''}
+      </div>
+    </a>
+    ${r.source === 'general' ? '<span class="badge">כללי</span>' : ''}
+    ${favBtn(r.id)}
+  </article>`;
+}
+function gridHtml(list) { const cm = catMap(); return `<div class="grid">${list.map(r => cardHtml(r, cm)).join('')}</div>`; }
+function emptyMineHtml() {
+  return `<div class="empty"><span class="big-emoji">📖</span>
+    <p><strong>עדיין אין כאן מתכונים. זה הזמן להוסיף את המתכון הראשון שלך! ❤️</strong></p>
+    <div class="actions-row"><a class="btn btn-primary" href="#/new">${icon('plus')} מתכון חדש</a><a class="btn btn-soft" href="#/new?paste=1">${icon('clipboard')} הדבקת מתכון כטקסט</a><button type="button" class="btn btn-soft" data-action="restore">${icon('upload')} שחזור מגיבוי</button></div></div>`;
+}
+
+/* =========================================================================
+   View: home (search, tabs, filters, categories, favorites, recent)
+   ========================================================================= */
+function hasFilters(p) { return !!(p.q || p.cat || p.grp || p.fav || p.recent || (p.sort && p.sort !== 'alpha')); }
+VIEWS.home = function viewHome() {
+  const p = S.route.params;
+  const cats = allCats();
+  const groups = groupOrder(cats);
+  $('#view').innerHTML = `
+  ${bannersHtml()}
+  <section class="hero">
+    <p class="eyebrow">ספר המתכונים שלי</p>
+    <h1>מה מבשלים היום?</h1>
+    <div class="search-box" role="search">
+      ${icon('search')}
+      <label for="q" class="sr-only">חיפוש מתכונים</label>
+      <input id="q" type="search" placeholder="חיפוש מתכון, מצרך או קטגוריה…" value="${esc(p.q || '')}" autocomplete="off" enterkeyhint="search">
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#/new">${icon('plus')} מתכון חדש</a>
+      <a class="btn btn-soft" href="#/new?paste=1">${icon('clipboard')} הדבקת מתכון כטקסט</a>
+    </div>
+  </section>
+  <div class="tabs" role="group" aria-label="אילו מתכונים להציג">
+    ${[['mine', 'המתכונים שלי'], ['general', 'מתכונים כלליים'], ['all', 'הכול']].map(([k, l]) => `<button type="button" class="tab" data-action="tab" data-src="${k}" aria-pressed="${(p.src || 'all') === k}">${l}</button>`).join('')}
+  </div>
+  <details class="filters" id="filters" ${hasFilters({ ...p, q: '' }) ? 'open' : ''}>
+    <summary>${icon('filter')} סינון ומיון</summary>
+    <div class="filter-grid">
+      <label class="field">שבת או יום חול
+        <select id="f-grp"><option value="">הכול</option>${groups.map(g => `<option value="${esc(g)}">${esc(groupLabel(g))}</option>`).join('')}</select></label>
+      <label class="field">קטגוריה
+        <select id="f-cat"><option value="">כל הקטגוריות</option>${groups.map(g => { const gc = cats.filter(c => c.group === g); return gc.length ? `<optgroup label="${esc(groupLabel(g))}">${gc.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></label>
+      <label class="field">מיון
+        <select id="f-sort"><option value="alpha">לפי א״ב</option><option value="new">החדשים ביותר</option><option value="time">זמן הכנה (מהקצר)</option></select></label>
+      <label class="check"><input type="checkbox" id="f-fav"> מועדפים בלבד</label>
+      <label class="check"><input type="checkbox" id="f-recent"> נוספו ב-30 הימים האחרונים</label>
+      <button type="button" class="btn btn-ghost" data-action="clear-filters">${icon('x')} ניקוי הסינון</button>
+    </div>
+  </details>
+  <div id="results" aria-live="polite"></div>`;
+  syncFilterControls();
+  renderResults();
+  const q = $('#q');
+  q.addEventListener('input', () => setHomeParams({ q: q.value }));
+  $('#f-grp').addEventListener('change', e => setHomeParams({ grp: e.target.value }));
+  $('#f-cat').addEventListener('change', e => setHomeParams({ cat: e.target.value }));
+  $('#f-sort').addEventListener('change', e => setHomeParams({ sort: e.target.value === 'alpha' ? '' : e.target.value }));
+  $('#f-fav').addEventListener('change', e => setHomeParams({ fav: e.target.checked ? '1' : '' }));
+  $('#f-recent').addEventListener('change', e => setHomeParams({ recent: e.target.checked ? '1' : '' }));
+  if (p.focus === 'search') { setTimeout(() => q.focus(), 50); }
+};
+function syncFilterControls() {
+  const p = S.route.params;
+  const set = (id, v) => { const el = $(id); if (el) { if (el.type === 'checkbox') el.checked = !!v; else el.value = v || ''; } };
+  set('#f-grp', p.grp); set('#f-cat', p.cat); set('#f-sort', p.sort || 'alpha'); set('#f-fav', p.fav); set('#f-recent', p.recent);
+  $$('.tab').forEach(t => t.setAttribute('aria-pressed', String((p.src || 'all') === t.dataset.src)));
+}
+function setHomeParams(patch, push) {
+  const p = { ...S.route.params, ...patch };
+  delete p.focus;
+  Object.keys(p).forEach(k => { if (p[k] === '' || p[k] == null) delete p[k]; });
+  const qs = new URLSearchParams(p).toString();
+  const h = '#/' + (qs ? '?' + qs : '');
+  if (push) history.pushState(null, '', h); else history.replaceState(null, '', h);
+  currentHash = location.hash;
+  S.route.params = p;
+  syncFilterControls();
+  renderResults();
+}
+function renderResults() {
+  const el = $('#results'); if (!el) return;
+  const p = S.route.params, src = p.src || 'all';
+  const cm = catMap();
+  const ctx = { cats: cm, favorites: S.fav };
+  const base = allRecipes();
+  let h = '';
+  if (hasFilters(p)) {
+    const list = filterRecipes(base, { ...p, src }, ctx);
+    const chips = [];
+    if (p.q) chips.push(['q', `חיפוש: ${p.q}`]);
+    if (p.grp) chips.push(['grp', groupLabel(p.grp)]);
+    if (p.cat && cm.get(p.cat)) chips.push(['cat', cm.get(p.cat).name]);
+    if (p.fav) chips.push(['fav', 'מועדפים']);
+    if (p.recent) chips.push(['recent', 'נוספו לאחרונה']);
+    h += `<div class="section"><div class="section-head"><h2>${list.length ? `נמצאו ${countLabel(list.length)}` : 'לא נמצאו מתכונים'}</h2></div>
+      ${chips.length ? `<div class="chips" style="margin-bottom:14px">${chips.map(([k, l]) => `<button type="button" class="chip" data-action="clear-one" data-key="${k}" aria-label="הסרת הסינון ${esc(l)}">${esc(l)} ${icon('x')}</button>`).join('')}</div>` : ''}
+      ${list.length ? gridHtml(list) : `<div class="empty"><span class="big-emoji">🔍</span><p>לא מצאנו מתכון שמתאים לחיפוש. אפשר לנסות מילה אחרת או לנקות את הסינון.</p><div class="actions-row"><button type="button" class="btn btn-soft" data-action="clear-filters">ניקוי החיפוש והסינון</button></div></div>`}</div>`;
+  } else {
+    const inSrc = filterRecipes(base, { src }, ctx);
+    if (src === 'mine' && !S.mine.length) h += `<div class="section">${emptyMineHtml()}</div>`;
+    // categories
+    const cats = allCats();
+    h += `<section class="section" aria-labelledby="h-cats"><div class="section-head"><h2 id="h-cats">קטגוריות</h2><a href="#/categories">ניהול קטגוריות</a></div>`;
+    for (const g of groupOrder(cats)) {
+      const gc = cats.filter(c => c.group === g);
+      if (!gc.length) continue;
+      h += `<h3 class="group-title">${esc(groupLabel(g))}</h3><div class="cat-grid">${gc.map(c => {
+        const n = inSrc.filter(r => (r.categoryIds || []).includes(c.id)).length;
+        return `<button type="button" class="cat-card ${g === 'shabbat' ? 'shabbat' : g === 'weekday' ? 'weekday' : ''}" data-action="pick-cat" data-id="${esc(c.id)}"><span class="cat-ic" aria-hidden="true">${esc(c.icon || '🍽️')}</span><span class="cat-name">${esc(c.name)}</span><span class="cat-count">${n ? countLabel(n) : 'אין עדיין מתכונים'}</span></button>`;
+      }).join('')}</div>`;
+    }
+    h += `</section>`;
+    const favs = inSrc.filter(r => S.fav.has(r.id));
+    h += `<section class="section" aria-labelledby="h-fav"><div class="section-head"><h2 id="h-fav">${icon('heart', 'filled')} מועדפים</h2>${favs.length > 4 ? '<a href="#/favorites">לכל המועדפים</a>' : ''}</div>
+      ${favs.length ? gridHtml(favs.slice(0, 4)) : `<div class="empty"><p>עוד לא סימנת מתכונים כמועדפים. לחיצה על הלב ❤️ בכרטיס מתכון תוסיף אותו לכאן.</p></div>`}</section>`;
+    if (inSrc.length) {
+      const recent = sortRecipes(inSrc, 'new').slice(0, 4);
+      h += `<section class="section" aria-labelledby="h-recent"><div class="section-head"><h2 id="h-recent">נוספו לאחרונה</h2></div>${gridHtml(recent)}</section>`;
+      h += `<section class="section" aria-labelledby="h-all"><div class="section-head"><h2 id="h-all">${src === 'mine' ? 'כל המתכונים שלי' : src === 'general' ? 'כל המתכונים הכלליים' : 'כל המתכונים'} <span class="muted small">(${inSrc.length})</span></h2></div>${gridHtml(inSrc)}</section>`;
+    }
+  }
+  el.innerHTML = h;
+  hydrateImages(el);
+}
+
+/* =========================================================================
+   View: favorites
+   ========================================================================= */
+VIEWS.favorites = function viewFavorites() {
+  const list = sortRecipes(allRecipes().filter(r => S.fav.has(r.id)), 'alpha');
+  $('#view').innerHTML = `<div class="page-head"><h1>${icon('heart', 'filled')} המועדפים שלי</h1></div>
+    <p class="muted">מתכונים שסימנת בלב, גם מהמתכונים שלך וגם מהמתכונים הכלליים.</p>
+    ${list.length ? gridHtml(list) : `<div class="empty"><span class="big-emoji">🤍</span><p>עוד אין כאן מועדפים. לחיצה על הלב בכרטיס של מתכון תוסיף אותו לרשימה הזו.</p><div class="actions-row"><a class="btn btn-primary" href="#/">לכל המתכונים</a></div></div>`}`;
+  hydrateImages($('#view'));
+};
+
+/* =========================================================================
+   View: recipe
+   ========================================================================= */
+function ingredientsHtml(r, factor) {
+  if (!r.ingredients.length) return '<li class="muted">לא נוספו מצרכים.</li>';
+  return r.ingredients.map(i => {
+    if (!i.amount && !i.unit && /[:：]\s*$/.test(i.name)) return `<li class="ing-sub">${esc(i.name)}</li>`;
+    const amt = scaleAmount(i.amount, factor);
+    const qty = [amt, i.unit].filter(Boolean).join(' ');
+    return `<li><span class="qty ${amt !== i.amount ? 'changed' : ''}">${esc(qty)}</span><span>${esc(i.name)}</span></li>`;
+  }).join('');
+}
+function currentFactor() { const s = S.scale; if (!s) return 1; return s.base ? s.cur / s.base : s.mult; }
+function scaleBoxHtml() {
+  const s = S.scale;
+  if (s.base) {
+    return `<div class="scale-box no-print-controls">
+      <label for="serv-input">מנות:</label>
+      <button type="button" class="icon-btn" data-action="serv-minus" aria-label="פחות מנות">−</button>
+      <input id="serv-input" type="number" min="1" max="999" inputmode="numeric" value="${s.cur}">
+      <button type="button" class="icon-btn" data-action="serv-plus" aria-label="יותר מנות">+</button>
+      ${s.cur !== s.base ? `<button type="button" class="btn btn-ghost" data-action="serv-reset">חזרה ל-${s.base}</button>` : ''}
+      <span class="scale-note">${s.cur !== s.base ? `הכמויות חושבו מחדש. במתכון המקורי: ${s.base} מנות.` : 'שינוי מספר המנות מעדכן את הכמויות.'}</span>
+    </div>`;
+  }
+  return `<div class="scale-box" role="group" aria-label="הכפלת כמויות"><span>כמויות:</span>${[0.5, 1, 2, 3].map(m => `<button type="button" class="mult-btn" data-action="serv-mult" data-m="${m}" aria-pressed="${s.mult === m}">×${m === 0.5 ? '½' : m}</button>`).join('')}</div>`;
+}
+function refreshScale() {
+  const r = findRecipe(S.scale.id); if (!r) return;
+  $('#ing-view').innerHTML = ingredientsHtml(r, currentFactor());
+  const box = $('#scale-wrap');
+  const focusedId = document.activeElement && document.activeElement.id;
+  box.innerHTML = scaleBoxHtml();
+  if (focusedId === 'serv-input') { const i = $('#serv-input'); i.focus(); try { i.setSelectionRange(99, 99); } catch { /* number input */ } }
+}
+VIEWS.recipe = function viewRecipe() {
+  const r = findRecipe(S.route.id);
+  const v = $('#view');
+  if (!r) { v.innerHTML = `<div class="empty"><span class="big-emoji">🍽️</span><p>המתכון לא נמצא. ייתכן שהוא נמחק.</p><a class="btn btn-primary" href="#/">חזרה לדף הבית</a></div>`; return; }
+  const cm = catMap();
+  const cats = (r.categoryIds || []).map(id => cm.get(id)).filter(Boolean);
+  const isMine = r.source === 'mine';
+  const base = Number(r.servings) || 0;
+  S.scale = { id: r.id, base, cur: base, mult: 1 };
+  const prep = Number(r.preparationTime) || 0, cook = Number(r.cookingTime) || 0;
+  const fact = (k, val) => `<div class="fact"><dt>${k}</dt><dd>${esc(val)}</dd></div>`;
+  const B = (action, ic, label, kind = 'btn-soft') => `<button type="button" class="btn ${kind}" data-action="${action}" data-id="${esc(r.id)}">${icon(ic)} ${label}</button>`;
+  let actions = '';
+  if (isMine) {
+    actions += `<a class="btn btn-primary" href="#/edit/${encodeURIComponent(r.id)}">${icon('edit')} עריכה</a>`;
+    actions += B('duplicate', 'copy', 'שכפול');
+  } else {
+    actions += B('to-mine', 'copy', 'העתקה למתכונים שלי', 'btn-primary');
+    if (S.admin) actions += `<a class="btn btn-sage" href="#/edit/${encodeURIComponent(r.id)}">${icon('edit')} עריכה (מנהל)</a>`;
+  }
+  actions += B('print', 'print', 'הדפסה');
+  actions += B('copy-text', 'clipboard', 'העתקה כטקסט');
+  if (navigator.share) actions += B('share', 'share', 'שיתוף');
+  actions += B('export-one', 'send', 'קובץ לשליחה לחבר');
+  if (isMine && S.admin) actions += B('to-general', 'upload', 'העברה למתכונים הכלליים', 'btn-sage');
+  if (isMine || S.admin) actions += B('delete', 'trash', isMine ? 'מחיקה' : 'מחיקה (מנהל)', 'btn-danger');
+  v.innerHTML = `
+  <div class="page-head no-print"><button type="button" class="btn btn-ghost" data-action="back">${icon('back')} חזרה</button></div>
+  <article class="recipe">
+    ${r.image ? `<div class="recipe-hero media">${String(r.image).startsWith('data:') ? `<img src="${esc(r.image)}" alt="${esc('תמונה של ' + r.title)}" onload="this.parentNode.classList.add('has-img')">` : `<img data-img="${esc(r.id)}" alt="${esc('תמונה של ' + r.title)}">`}<span class="ph" aria-hidden="true">${esc((cats[0] && cats[0].icon) || '🍽️')}</span></div>` : ''}
+    <div class="recipe-inner">
+      <header>
+        <div class="recipe-title-row"><h1>${esc(r.title)}</h1>${favBtn(r.id, true)}</div>
+        ${!isMine ? `<p style="margin-top:8px"><span class="badge">כללי</span> <span class="muted small">מתכון מהמאגר הכללי${S.admin ? '' : '. כדי לשנות אותו, העתיקו אותו למתכונים שלכם.'}</span></p>` : ''}
+        ${r.description ? `<p class="lead">${nl2br(r.description)}</p>` : ''}
+        ${cats.length ? `<p class="tags">${cats.map(c => `<a class="tag" href="#/?cat=${encodeURIComponent(c.id)}">${esc(c.icon || '')} ${esc(c.name)}</a>`).join('')}</p>` : ''}
+        ${prep || cook || base ? `<dl class="facts">${prep ? fact('זמן הכנה', formatMinutes(prep)) : ''}${cook ? fact('זמן בישול', formatMinutes(cook)) : ''}${prep && cook ? fact('זמן כולל', formatMinutes(prep + cook)) : ''}${base ? fact('מנות', base) : ''}</dl>` : ''}
+      </header>
+      <div class="actions no-print" role="group" aria-label="פעולות על המתכון">${actions}</div>
+      <div class="recipe-body">
+        <section class="ing-section" aria-labelledby="h-ing">
+          <h2 id="h-ing">מצרכים</h2>
+          <div id="scale-wrap" class="no-print">${scaleBoxHtml()}</div>
+          <ul class="ing-list" id="ing-view">${ingredientsHtml(r, 1)}</ul>
+        </section>
+        <section aria-labelledby="h-steps">
+          <h2 id="h-steps">אופן ההכנה</h2>
+          ${r.steps.length ? `<ol class="step-list">${r.steps.map(s => `<li>${nl2br(s)}</li>`).join('')}</ol>` : '<p class="muted">לא נוספו שלבי הכנה.</p>'}
+        </section>
+      </div>
+      ${r.notes ? `<section class="notes" aria-labelledby="h-notes"><h2 id="h-notes">הערות וטיפים</h2><p>${nl2br(r.notes)}</p></section>` : ''}
+      <p class="muted small" style="margin-top:20px">נוסף ב-${fmtDate(r.createdAt)}${r.updatedAt && r.updatedAt !== r.createdAt ? ` · עודכן ב-${fmtDate(r.updatedAt)}` : ''}</p>
+    </div>
+  </article>`;
+  hydrateImages(v);
+  v.addEventListener('input', e => {
+    if (e.target.id === 'serv-input') {
+      const n = Math.max(1, Math.min(999, parseInt(e.target.value, 10) || 0));
+      if (e.target.value === '' || !n) return;
+      S.scale.cur = n; refreshScale();
+    }
+  });
+};
+function recipeToText(r, factor = 1) {
+  const cm = catMap();
+  const lines = [r.title];
+  if (r.description) lines.push(r.description);
+  const meta = [];
+  if (r.preparationTime) meta.push(`זמן הכנה: ${formatMinutes(r.preparationTime)}`);
+  if (r.cookingTime) meta.push(`זמן בישול: ${formatMinutes(r.cookingTime)}`);
+  if (r.servings) meta.push(`מנות: ${Math.round(r.servings * factor * 100) / 100}`);
+  if (meta.length) lines.push(meta.join(' | '));
+  const cats = (r.categoryIds || []).map(id => cm.get(id)).filter(Boolean).map(c => c.name);
+  if (cats.length) lines.push('קטגוריות: ' + cats.join(', '));
+  lines.push('', 'מצרכים:');
+  r.ingredients.forEach(i => lines.push('• ' + [scaleAmount(i.amount, factor), i.unit, i.name].filter(Boolean).join(' ')));
+  lines.push('', 'אופן ההכנה:');
+  r.steps.forEach((s, n) => lines.push(`${n + 1}. ${s}`));
+  if (r.notes) lines.push('', 'הערות:', r.notes);
+  return lines.join('\n');
+}
+
+/* =========================================================================
+   View: add / edit form
+   ========================================================================= */
+function emptyIng() { return { amount: '', unit: '', name: '' }; }
+function newFormState(params) {
+  const target = (S.admin && params.target === 'general') ? 'general' : 'mine';
+  return {
+    key: 'new:' + target, recipeId: null, target, dirty: false,
+    title: '', description: '', preparationTime: '', cookingTime: '', servings: '', notes: '', favorite: false,
+    categoryIds: params.cat ? [params.cat] : [], ingredients: [emptyIng(), emptyIng(), emptyIng()], steps: ['', ''],
+    image: { kind: 'none' }, createdAt: null,
+  };
+}
+function formStateFrom(r) {
+  return {
+    key: 'edit:' + r.id, recipeId: r.id, target: r.source, dirty: false,
+    title: r.title, description: r.description, preparationTime: r.preparationTime ?? '', cookingTime: r.cookingTime ?? '',
+    servings: r.servings ?? '', notes: r.notes, favorite: S.fav.has(r.id), categoryIds: [...(r.categoryIds || [])],
+    ingredients: r.ingredients.length ? deepClone(r.ingredients) : [emptyIng()], steps: r.steps.length ? r.steps.slice() : [''],
+    image: r.image ? { kind: 'existing', key: r.image } : { kind: 'none' }, createdAt: r.createdAt,
+  };
+}
+function ingRowHtml(ing, i, n) {
+  return `<li class="ing-row" data-i="${i}">
+    <span class="ing-amount"><label class="sr-only" for="ing-a-${i}">כמות, מצרך ${i + 1}</label><input id="ing-a-${i}" type="text" data-ing="amount" data-i="${i}" value="${esc(ing.amount)}" placeholder="כמות" autocomplete="off"></span>
+    <span class="ing-unit"><label class="sr-only" for="ing-u-${i}">יחידה, מצרך ${i + 1}</label><input id="ing-u-${i}" type="text" data-ing="unit" data-i="${i}" value="${esc(ing.unit)}" placeholder="יחידה" list="unit-list" autocomplete="off"></span>
+    <span class="ing-name"><label class="sr-only" for="ing-n-${i}">שם המצרך ${i + 1}</label><input id="ing-n-${i}" type="text" data-ing="name" data-i="${i}" value="${esc(ing.name)}" placeholder="שם המצרך" autocomplete="off"></span>
+    <span class="row-tools">
+      <button type="button" class="icon-btn" data-action="ing-up" data-i="${i}" aria-label="הזזת מצרך ${i + 1} למעלה" ${i === 0 ? 'disabled' : ''}>${icon('up')}</button>
+      <button type="button" class="icon-btn" data-action="ing-down" data-i="${i}" aria-label="הזזת מצרך ${i + 1} למטה" ${i === n - 1 ? 'disabled' : ''}>${icon('down')}</button>
+      <button type="button" class="icon-btn" data-action="ing-del" data-i="${i}" aria-label="מחיקת מצרך ${i + 1}">${icon('trash')}</button>
+    </span></li>`;
+}
+function stepRowHtml(s, i, n) {
+  return `<li class="step-row" data-i="${i}">
+    <span class="step-num" aria-hidden="true">${i + 1}</span>
+    <span><label class="sr-only" for="step-${i}">שלב ${i + 1}</label><textarea id="step-${i}" data-step="${i}" rows="2" placeholder="מה עושים בשלב הזה?">${esc(s)}</textarea></span>
+    <span class="row-tools">
+      <button type="button" class="icon-btn" data-action="step-up" data-i="${i}" aria-label="הזזת שלב ${i + 1} למעלה" ${i === 0 ? 'disabled' : ''}>${icon('up')}</button>
+      <button type="button" class="icon-btn" data-action="step-down" data-i="${i}" aria-label="הזזת שלב ${i + 1} למטה" ${i === n - 1 ? 'disabled' : ''}>${icon('down')}</button>
+      <button type="button" class="icon-btn" data-action="step-del" data-i="${i}" aria-label="מחיקת שלב ${i + 1}">${icon('trash')}</button>
+    </span></li>`;
+}
+function renderIngList() { $('#ing-list').innerHTML = F.ingredients.map((g, i) => ingRowHtml(g, i, F.ingredients.length)).join(''); }
+function renderStepList() { $('#step-list').innerHTML = F.steps.map((s, i) => stepRowHtml(s, i, F.steps.length)).join(''); }
+async function renderImagePreview() {
+  const box = $('#img-preview'); if (!box) return;
+  let url = null;
+  if (F.image.kind === 'new') url = F.image.url;
+  else if (F.image.kind === 'existing') url = await imageUrlFor({ image: F.image.key });
+  box.innerHTML = url ? `<img src="${esc(url)}" alt="תצוגה מקדימה של תמונת המתכון">` : icon('image');
+  $('#img-remove').hidden = !url;
+  $('#img-pick-label').textContent = url ? 'החלפת תמונה' : 'בחירת תמונה';
+}
+function formHtml() {
+  const cats = allCats();
+  const groups = groupOrder(cats);
+  const isGeneral = F.target === 'general';
+  const touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  return `
+  <div class="page-head no-print">
+    <button type="button" class="btn btn-ghost" data-action="form-cancel">${icon('back')} חזרה</button>
+    <h1>${F.recipeId ? 'עריכת מתכון' : 'מתכון חדש'}</h1>
+  </div>
+  <div id="draft-slot"></div>
+  <form id="recipe-form" novalidate>
+    ${S.admin && !F.recipeId ? `<div class="form-card"><fieldset><legend>איפה לשמור? (מצב מנהל)</legend><div class="target-box">
+      <label class="check"><input type="radio" name="target" value="mine" ${!isGeneral ? 'checked' : ''}> המתכונים שלי</label>
+      <label class="check"><input type="radio" name="target" value="general" ${isGeneral ? 'checked' : ''}> מתכונים כלליים (לכולם)</label></div></fieldset></div>` : ''}
+    ${isGeneral ? `<div class="banner info">${icon('shield')}<div class="banner-body"><p>המתכון יישמר במאגר הכללי. כדי שכולם יקבלו אותו, צריך אחר כך ליצור גרסה חדשה של הקובץ ולשלוח אותה.</p></div></div>` : ''}
+    <div class="actions-row" style="margin:0 0 16px"><button type="button" class="btn btn-sage" data-action="open-paste">${icon('clipboard')} הדבקת מתכון כטקסט</button></div>
+    <section class="form-card form-stack" aria-labelledby="h-details">
+      <h2 id="h-details">פרטי המתכון</h2>
+      <div class="field"><label for="f-title">שם המתכון <span class="req" aria-hidden="true">*</span><span class="sr-only">(חובה)</span></label>
+        <input id="f-title" type="text" data-f="title" value="${esc(F.title)}" required aria-describedby="err-title" autocomplete="off">
+        <p class="field-error" id="err-title" hidden></p></div>
+      <div class="field"><span>תמונה</span>
+        <div class="image-field">
+          <div class="image-preview" id="img-preview">${icon('image')}</div>
+          <div class="actions-row" style="margin:0">
+            <button type="button" class="btn btn-soft" data-action="img-pick">${icon('image')} <span id="img-pick-label">בחירת תמונה</span></button>
+            ${touch ? `<button type="button" class="btn btn-soft" data-action="img-cam">${icon('camera')} צילום</button>` : ''}
+            <button type="button" class="btn btn-danger" data-action="img-remove" id="img-remove" hidden>${icon('trash')} הסרת התמונה</button>
+            <span id="img-status" class="muted small" role="status"></span>
+          </div>
+        </div></div>
+      <div class="field"><label for="f-desc">תיאור קצר</label><textarea id="f-desc" data-f="description" rows="2">${esc(F.description)}</textarea></div>
+      <div class="form-grid">
+        <div class="field"><label for="f-prep">זמן הכנה (דקות)</label><input id="f-prep" type="number" min="0" inputmode="numeric" data-f="preparationTime" value="${esc(F.preparationTime)}" aria-describedby="err-prep"><p class="field-error" id="err-prep" hidden></p></div>
+        <div class="field"><label for="f-cook">זמן בישול/אפייה (דקות)</label><input id="f-cook" type="number" min="0" inputmode="numeric" data-f="cookingTime" value="${esc(F.cookingTime)}" aria-describedby="err-cook"><p class="field-error" id="err-cook" hidden></p></div>
+        <div class="field"><label for="f-serv">מספר מנות</label><input id="f-serv" type="number" min="1" inputmode="numeric" data-f="servings" value="${esc(F.servings)}" aria-describedby="err-serv"><p class="field-error" id="err-serv" hidden></p></div>
+      </div>
+      <div class="field"><label for="f-notes">הערות וטיפים</label><textarea id="f-notes" data-f="notes" rows="3">${esc(F.notes)}</textarea></div>
+      <label class="check"><input type="checkbox" data-f="favorite" ${F.favorite ? 'checked' : ''}> ${icon('heart')} מועדף</label>
+    </section>
+    <section class="form-card" aria-labelledby="h-fcats">
+      <h2 id="h-fcats">קטגוריות</h2>
+      <p class="hint" style="margin-bottom:10px">אפשר לבחור כמה קטגוריות, מכל הקבוצות, או אף אחת.</p>
+      ${groups.map(g => { const gc = cats.filter(c => c.group === g); return gc.length ? `<fieldset><legend>${esc(groupLabel(g))}</legend><div class="check-grid">${gc.map(c => `<label class="check"><input type="checkbox" data-cat="${esc(c.id)}" ${F.categoryIds.includes(c.id) ? 'checked' : ''}> ${esc(c.icon || '')} ${esc(c.name)}</label>`).join('')}</div></fieldset>` : ''; }).join('')}
+      <a href="#/categories" class="small">ניהול קטגוריות</a>
+    </section>
+    <section class="form-card" aria-labelledby="h-fing">
+      <h2 id="h-fing">מצרכים</h2>
+      <p class="hint" style="margin-bottom:10px">כמות, יחידה ושם. Enter בשורה מוסיף שורה חדשה. כמויות כמו 2, ½, 1 1/2 או 2-3 יתעדכנו אוטומטית כשמשנים את מספר המנות.</p>
+      <ol class="rows" id="ing-list"></ol>
+      <button type="button" class="btn btn-soft" data-action="ing-add">${icon('plus')} הוספת מצרך</button>
+    </section>
+    <section class="form-card" aria-labelledby="h-fsteps">
+      <h2 id="h-fsteps">שלבי הכנה</h2>
+      <ol class="rows" id="step-list"></ol>
+      <button type="button" class="btn btn-soft" data-action="step-add">${icon('plus')} הוספת שלב</button>
+    </section>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-big" id="save-btn">${icon('check')} שמירת המתכון</button>
+      <button type="button" class="btn btn-soft btn-big" data-action="form-cancel">ביטול</button>
+    </div>
+    <datalist id="unit-list">${UNIT_SUGGEST.map(u => `<option value="${esc(u)}">`).join('')}</datalist>
+  </form>`;
+}
+function renderForm() {
+  $('#view').innerHTML = formHtml();
+  renderIngList(); renderStepList(); renderImagePreview();
+  const form = $('#recipe-form');
+  form.addEventListener('input', onFormInput);
+  form.addEventListener('change', onFormInput);
+  form.addEventListener('keydown', onFormKey);
+  form.addEventListener('submit', e => { e.preventDefault(); saveForm(); });
+}
+VIEWS.new = VIEWS.edit = async function viewForm() {
+  const v = $('#view');
+  const params = S.route.params;
+  if (S.route.view === 'edit') {
+    const r = findRecipe(S.route.id);
+    if (!r) { v.innerHTML = `<div class="empty"><p>המתכון לא נמצא.</p><a class="btn btn-primary" href="#/">חזרה לדף הבית</a></div>`; return; }
+    if (r.source === 'general' && !S.admin) {
+      v.innerHTML = `<div class="empty"><span class="big-emoji">🔒</span><p>זה מתכון מהמאגר הכללי, ואפשר לערוך אותו רק במצב מנהל. אפשר להעתיק אותו למתכונים שלך ולערוך את העותק.</p><div class="actions-row"><button type="button" class="btn btn-primary" data-action="to-mine" data-id="${esc(r.id)}">העתקה למתכונים שלי</button><a class="btn btn-soft" href="#/recipe/${encodeURIComponent(r.id)}">חזרה למתכון</a></div></div>`;
+      return;
+    }
+    F = formStateFrom(r);
+  } else F = newFormState(params);
+  renderForm();
+  const draft = await S.repo.getMeta('formDraft', null);
+  if (draft && draft.key === F.key && draft.data) {
+    $('#draft-slot').innerHTML = `<div class="banner info">${icon('info')}<div class="banner-body"><p><strong>נמצאה טיוטה שלא נשמרה</strong> (${new Date(draft.savedAt).toLocaleString('he-IL')}). אפשר להמשיך מאיפה שהפסקת.</p>
+      <div class="banner-actions"><button type="button" class="btn btn-primary" data-action="draft-restore">שחזור הטיוטה</button><button type="button" class="btn btn-ghost" data-action="draft-discard">מחיקת הטיוטה</button></div></div></div>`;
+  }
+  if (params.paste) openPasteModal();
+  else if (!F.recipeId) setTimeout(() => { const t = $('#f-title'); if (t) t.focus(); }, 30);
+};
+function markDirty() {
+  F.dirty = true;
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(saveDraft, 500);
+}
+async function saveDraft() {
+  if (!F) return;
+  const data = { ...F, dirty: undefined };
+  if (F.image.kind === 'new') data.image = S.store.kind === 'idb' ? { kind: 'new', blob: F.image.blob } : { kind: F.recipeId ? 'existing' : 'none', key: F.image.prevKey };
+  try { await S.repo.setMeta('formDraft', { key: F.key, data, savedAt: new Date().toISOString() }); } catch { /* draft is best-effort */ }
+}
+function onFormInput(e) {
+  const t = e.target;
+  if (t.name === 'target') { F.target = t.value; F.key = 'new:' + t.value; const snap = { ...F }; renderForm(); F = snap; markDirty(); return; }
+  if (t.dataset.f) { F[t.dataset.f] = t.type === 'checkbox' ? t.checked : t.value; if (t.dataset.f === 'title' && t.value.trim()) clearErr('title'); markDirty(); return; }
+  if (t.dataset.cat) {
+    const id = t.dataset.cat;
+    F.categoryIds = t.checked ? [...new Set([...F.categoryIds, id])] : F.categoryIds.filter(x => x !== id);
+    markDirty(); return;
+  }
+  if (t.dataset.ing) { F.ingredients[+t.dataset.i][t.dataset.ing] = t.value; if (e.type === 'input') markDirty(); return; }
+  if (t.dataset.step !== undefined && e.type === 'input') { F.steps[+t.dataset.step] = t.value; markDirty(); }
+}
+function onFormKey(e) {
+  const t = e.target;
+  if (e.key === 'Enter' && t.dataset && t.dataset.ing && !e.isComposing) {
+    e.preventDefault();
+    const i = +t.dataset.i;
+    F.ingredients.splice(i + 1, 0, emptyIng());
+    renderIngList(); markDirty();
+    $(`#ing-a-${i + 1}`).focus();
+  }
+}
+function setErr(field, msg, inputId) {
+  const p = $('#err-' + field), inp = $('#' + inputId);
+  if (p) { p.textContent = msg; p.hidden = false; }
+  if (inp) inp.setAttribute('aria-invalid', 'true');
+}
+function clearErr(field) { const p = $('#err-' + field); if (p) { p.hidden = true; p.textContent = ''; } const map = { title: 'f-title', prep: 'f-prep', cook: 'f-cook', serv: 'f-serv' }; const inp = $('#' + map[field]); if (inp) inp.removeAttribute('aria-invalid'); }
+async function saveForm() {
+  ['title', 'prep', 'cook', 'serv'].forEach(clearErr);
+  let firstBad = null;
+  if (!F.title.trim()) { setErr('title', 'צריך לתת למתכון שם.', 'f-title'); firstBad = firstBad || 'f-title'; }
+  const checkNum = (val, field, id, min) => { if (val === '' || val == null) return; const n = Number(val); if (!isFinite(n) || n < min) { setErr(field, min ? 'מספר שלם, 1 ומעלה.' : 'מספר 0 ומעלה.', id); firstBad = firstBad || id; } };
+  checkNum(F.preparationTime, 'prep', 'f-prep', 0); checkNum(F.cookingTime, 'cook', 'f-cook', 0); checkNum(F.servings, 'serv', 'f-serv', 1);
+  if (firstBad) { toast('יש לתקן את השדות המסומנים. שום דבר לא נמחק.', 'err'); $('#' + firstBad).focus(); return; }
+  const btn = $('#save-btn'); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> שומר…';
+  try {
+    const existing = F.recipeId ? findRecipe(F.recipeId) : null;
+    const base = {
+      id: F.recipeId || uid(F.target === 'general' ? 'g-' : 'r-'),
+      title: F.title.trim(), description: F.description.trim(), preparationTime: F.preparationTime, cookingTime: F.cookingTime,
+      servings: F.servings, notes: F.notes.trim(), categoryIds: F.categoryIds.slice(),
+      ingredients: F.ingredients, steps: F.steps, createdAt: (existing && existing.createdAt) || null,
+    };
+    let saved;
+    if (F.target === 'general') {
+      let image = existing ? existing.image : '';
+      if (F.image.kind === 'new') image = await blobToDataURL(await processImage(F.image.blob, 1000, 0.75));
+      else if (F.image.kind === 'none') image = '';
+      const now = new Date().toISOString();
+      saved = sanitizeRecipe({ ...base, image, source: 'general', createdAt: base.createdAt || now, updatedAt: now });
+      const idx = S.general.recipes.findIndex(r => r.id === saved.id);
+      if (idx >= 0) S.general.recipes[idx] = saved; else S.general.recipes.push(saved);
+      await saveGeneralDraft();
+    } else {
+      let image = existing ? existing.image : '';
+      if (F.image.kind === 'new' || F.image.kind === 'none') {
+        if (image && !String(image).startsWith('data:')) { await S.store.delete('images', image); imgUrlCache.delete(image); }
+        image = F.image.kind === 'new' ? await S.repo.putImage(F.image.blob) : '';
+      }
+      saved = await S.repo.saveRecipe({ ...base, image, createdAt: base.createdAt || undefined });
+    }
+    const isFav = S.fav.has(saved.id);
+    if (!!F.favorite !== isFav) await S.repo.toggleFavorite(saved.id);
+    await S.repo.setMeta('formDraft', null);
+    await reloadMine();
+    F.dirty = false;
+    toast('המתכון נשמר ✓');
+    location.hash = '#/recipe/' + encodeURIComponent(saved.id);
+  } catch (err) {
+    toast('השמירה נכשלה: ' + (err.message || err) + '. הנתונים בטופס נשארו.', 'err');
+    btn.disabled = false; btn.innerHTML = `${icon('check')} שמירת המתכון`;
+  }
+}
+function openPasteModal() {
+  modal({
+    title: 'הדבקת מתכון כטקסט', wide: true,
+    html: `<p class="muted">מדביקים מתכון שהועתק מאתר, ממסמך או מוואטסאפ, והטופס יתמלא. השורה הראשונה תהפוך לשם המתכון, שורות שמתחילות בכמות יהפכו למצרכים, ושורות ממוספרות יהפכו לשלבים. אחר כך אפשר לתקן הכול.</p>
+      <label class="field" for="paste-text">טקסט המתכון<textarea id="paste-text" rows="12" placeholder="עוגת שוקולד&#10;מצרכים:&#10;2 כוסות קמח&#10;½ כפית מלח&#10;חצי כוס סוכר&#10;אופן ההכנה:&#10;1. מחממים תנור ל-180 מעלות&#10;2. מערבבים הכול"></textarea></label>`,
+    actions: [{ label: 'מילוי הטופס', value: 'ok', kind: 'btn-primary' }, { label: 'ביטול', value: 'cancel', kind: 'btn-soft' }],
+    init: dlg => $('#paste-text', dlg).focus(),
+    validate: async (v, dlg) => {
+      const txt = $('#paste-text', dlg).value;
+      if (!txt.trim()) { toast('לא הודבק טקסט.', 'err'); return false; }
+      const p = parseRecipeText(txt);
+      if (!p.title && !p.ingredients.length && !p.steps.length) { toast('לא הצלחנו לזהות מתכון בטקסט. אפשר למלא את הטופס ידנית.', 'err'); return false; }
+      applyParsed(p);
+      toast(`זוהו ${p.ingredients.length} מצרכים ו-${p.steps.length} שלבים. כדאי לעבור ולבדוק.`);
+      return true;
+    },
+  });
+}
+function applyParsed(p) {
+  const snapState = F;
+  if (p.title && !F.title.trim()) F.title = p.title;
+  if (p.description && !F.description.trim()) F.description = p.description;
+  if (p.notes) F.notes = F.notes.trim() ? F.notes + '\n' + p.notes : p.notes;
+  ['servings', 'preparationTime', 'cookingTime'].forEach(k => { if (p[k] !== '' && p[k] != null && (F[k] === '' || F[k] == null)) F[k] = p[k]; });
+  const ingKeep = F.ingredients.filter(i => i.name.trim() || i.amount.trim());
+  if (p.ingredients.length) F.ingredients = [...ingKeep, ...p.ingredients];
+  const stepKeep = F.steps.filter(s => s.trim());
+  if (p.steps.length) F.steps = [...stepKeep, ...p.steps];
+  renderForm();
+  F = snapState;
+  markDirty();
+}
+
+/* =========================================================================
+   View: categories
+   ========================================================================= */
+function canEditCat(c) { return c.source === 'mine' || S.admin; }
+VIEWS.categories = function viewCategories() {
+  const cats = allCats();
+  const all = allRecipes();
+  let h = `<div class="page-head"><h1>ניהול קטגוריות</h1><span class="spacer"></span><button type="button" class="btn btn-primary" data-action="cat-new">${icon('plus')} קטגוריה חדשה</button></div>
+    <p class="muted">מחיקת קטגוריה מוחקת רק את הקטגוריה. המתכונים שבה נשארים בספר. ${S.admin ? 'במצב מנהל אפשר לערוך גם את הקטגוריות הכלליות.' : 'הקטגוריות הכלליות (🔒) מגיעות עם הקובץ ומשותפות לכולם. אפשר להוסיף קטגוריות אישיות משלך.'}</p>`;
+  for (const g of groupOrder(cats)) {
+    const gc = cats.filter(c => c.group === g);
+    if (!gc.length) continue;
+    h += `<h2 class="group-title">${esc(groupLabel(g))}</h2><ul class="list">`;
+    for (const c of gc) {
+      const peers = gc.filter(x => x.source === c.source);
+      const pi = peers.findIndex(x => x.id === c.id);
+      const n = all.filter(r => (r.categoryIds || []).includes(c.id)).length;
+      h += `<li class="list-row"><span class="cat-ic" aria-hidden="true">${esc(c.icon || '🍽️')}</span>
+        <span class="grow"><span class="name">${esc(c.name)}</span><br><span class="muted small">${countLabel(n)} · ${c.source === 'general' ? `<span class="lock">${icon('lock')} כללית</span>` : 'אישית'}</span></span>
+        ${canEditCat(c) ? `<span class="row-tools">
+          <button type="button" class="icon-btn" data-action="cat-up" data-id="${esc(c.id)}" aria-label="הזזת ${esc(c.name)} למעלה" ${pi === 0 ? 'disabled' : ''}>${icon('up')}</button>
+          <button type="button" class="icon-btn" data-action="cat-down" data-id="${esc(c.id)}" aria-label="הזזת ${esc(c.name)} למטה" ${pi === peers.length - 1 ? 'disabled' : ''}>${icon('down')}</button>
+          <button type="button" class="icon-btn" data-action="cat-edit" data-id="${esc(c.id)}" aria-label="עריכת ${esc(c.name)}">${icon('edit')}</button>
+          <button type="button" class="icon-btn" data-action="cat-del" data-id="${esc(c.id)}" aria-label="מחיקת ${esc(c.name)}">${icon('trash')}</button></span>` : ''}
+      </li>`;
+    }
+    h += `</ul>`;
+  }
+  $('#view').innerHTML = h;
+};
+async function catModal(cat) {
+  const cats = allCats();
+  const groups = groupOrder(cats);
+  const isNew = !cat;
+  const c = cat || { name: '', group: 'shabbat', icon: '🍽️', source: 'mine' };
+  const v = await modal({
+    title: isNew ? 'קטגוריה חדשה' : 'עריכת קטגוריה',
+    html: `<label class="field" for="cat-name">שם הקטגוריה<input id="cat-name" type="text" value="${esc(c.name)}" autocomplete="off"></label>
+      <p class="field-error" id="cat-err" hidden></p>
+      <label class="field" for="cat-group">קבוצה<select id="cat-group">${groups.map(g => `<option value="${esc(g)}" ${g === c.group ? 'selected' : ''}>${esc(groupLabel(g))}</option>`).join('')}<option value="__new">קבוצה חדשה…</option></select></label>
+      <label class="field" for="cat-newgroup" id="newgroup-wrap" hidden>שם הקבוצה החדשה<input id="cat-newgroup" type="text" placeholder="למשל: חגים" autocomplete="off"></label>
+      <fieldset><legend>אייקון</legend><div class="icon-grid">${CAT_ICONS.map(ic => `<label><input type="radio" name="cat-icon" value="${ic}" ${ic === c.icon ? 'checked' : ''}><span aria-label="${ic}">${ic}</span></label>`).join('')}</div></fieldset>
+      ${isNew && S.admin ? `<fieldset><legend>סוג (מצב מנהל)</legend><label class="check"><input type="radio" name="cat-src" value="mine" checked> אישית</label><label class="check"><input type="radio" name="cat-src" value="general"> כללית (לכולם)</label></fieldset>` : ''}`,
+    actions: [{ label: 'שמירה', value: 'ok', kind: 'btn-primary' }, { label: 'ביטול', value: 'cancel', kind: 'btn-soft' }],
+    init: dlg => {
+      const sel = $('#cat-group', dlg);
+      sel.addEventListener('change', () => { $('#newgroup-wrap', dlg).hidden = sel.value !== '__new'; });
+      $('#cat-name', dlg).focus();
+    },
+    validate: async (val, dlg) => {
+      const name = $('#cat-name', dlg).value.trim();
+      const err = $('#cat-err', dlg);
+      let group = $('#cat-group', dlg).value;
+      if (group === '__new') group = $('#cat-newgroup', dlg).value.trim();
+      if (!name) { err.textContent = 'צריך לתת שם לקטגוריה.'; err.hidden = false; $('#cat-name', dlg).focus(); return false; }
+      if (!group) { err.textContent = 'צריך לתת שם לקבוצה החדשה.'; err.hidden = false; $('#cat-newgroup', dlg).focus(); return false; }
+      const ic = (dlg.querySelector('input[name=cat-icon]:checked') || {}).value || '🍽️';
+      const srcEl = dlg.querySelector('input[name=cat-src]:checked');
+      const source = isNew ? (srcEl ? srcEl.value : 'mine') : c.source;
+      const peers = cats.filter(x => x.group === group && x.source === source && x.id !== c.id);
+      const sortOrder = (isNew || group !== c.group) ? Math.max(0, ...peers.map(x => x.sortOrder || 0)) + 1 : c.sortOrder;
+      const rec = { id: c.id || uid(source === 'general' ? 'gc-' : 'c-'), name, group, icon: ic, sortOrder, source };
+      if (source === 'general') {
+        const i = S.general.categories.findIndex(x => x.id === rec.id);
+        if (i >= 0) S.general.categories[i] = rec; else S.general.categories.push(rec);
+        await saveGeneralDraft();
+      } else await S.repo.saveCategory(rec);
+      await reloadMine();
+      return true;
+    },
+  });
+  if (v === 'ok') { toast(isNew ? 'הקטגוריה נוספה' : 'הקטגוריה עודכנה'); render({ keepScroll: true }); }
+}
+async function moveCat(id, dir) {
+  const cats = allCats(); const c = cats.find(x => x.id === id); if (!c || !canEditCat(c)) return;
+  const peers = cats.filter(x => x.group === c.group && x.source === c.source);
+  const i = peers.findIndex(x => x.id === id), j = i + dir;
+  if (j < 0 || j >= peers.length) return;
+  [peers[i], peers[j]] = [peers[j], peers[i]];
+  peers.forEach((p, k) => { p.sortOrder = k + 1; });
+  if (c.source === 'general') {
+    peers.forEach(p => { const g = S.general.categories.find(x => x.id === p.id); if (g) g.sortOrder = p.sortOrder; });
+    await saveGeneralDraft();
+  } else { for (const p of peers) await S.repo.saveCategory(p); }
+  await reloadMine();
+  render({ keepScroll: true });
+  const btn = $(`[data-action="${dir < 0 ? 'cat-up' : 'cat-down'}"][data-id="${CSS.escape(id)}"]`);
+  if (btn && !btn.disabled) btn.focus();
+}
+async function deleteCat(id) {
+  const c = allCats().find(x => x.id === id); if (!c || !canEditCat(c)) return;
+  const n = allRecipes().filter(r => (r.categoryIds || []).includes(id)).length;
+  const ok = await confirmDialog('מחיקת קטגוריה', `למחוק את הקטגוריה „${esc(c.name)}”? ${n ? `${countLabel(n)} שבה יישארו בספר, רק בלי השיוך לקטגוריה הזו.` : ''}`, 'מחיקת הקטגוריה', true);
+  if (!ok) return;
+  if (c.source === 'general') {
+    S.general.categories = S.general.categories.filter(x => x.id !== id);
+    S.general.recipes.forEach(r => { r.categoryIds = (r.categoryIds || []).filter(x => x !== id); });
+    await saveGeneralDraft();
+  } else await S.repo.deleteCategory(id);
+  await reloadMine();
+  toast('הקטגוריה נמחקה. המתכונים נשארו.');
+  render({ keepScroll: true });
+}
+
+/* =========================================================================
+   View: backup & settings
+   ========================================================================= */
+async function storageEstimate() {
+  if (S.store.kind === 'ls') {
+    let used = 0; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); used += (k.length + (localStorage.getItem(k) || '').length) * 2; } } catch { /* ignore */ }
+    return { usage: used, quota: 5 * 1024 * 1024 };
+  }
+  try { if (navigator.storage && navigator.storage.estimate) return await navigator.storage.estimate(); } catch { /* unsupported */ }
+  return null;
+}
+VIEWS.backup = async function viewBackup() {
+  const lastBackup = await S.repo.getMeta('lastBackupAt', null);
+  const kindLabel = { idb: 'IndexedDB (מסד נתונים מלא בדפדפן)', ls: 'localStorage (אחסון מצומצם)', memory: 'זיכרון זמני בלבד – לא נשמר!' }[S.store.kind];
+  $('#view').innerHTML = `
+  <div class="page-head"><h1>גיבוי והגדרות</h1></div>
+  ${S.store.kind !== 'idb' ? bannersHtml() : ''}
+  <section class="panel" aria-labelledby="h-where">
+    <h2 id="h-where">${icon('database')} איפה המתכונים שלי נשמרים?</h2>
+    <p class="storage-note">${icon('lock')}<span>המתכונים שלך נשמרים בדפדפן הזה, במכשיר הזה. מחיקת נתוני הגלישה או מעבר לדפדפן אחר ימחקו אותם. כדאי לשמור גיבוי.</span></p>
+    <dl class="kv" style="margin-top:14px">
+      <dt>סוג אחסון</dt><dd>${kindLabel}</dd>
+      <dt>מתכונים אישיים</dt><dd>${S.mine.length}</dd>
+      <dt>קטגוריות אישיות</dt><dd>${S.myCats.length}</dd>
+      <dt>מועדפים</dt><dd>${S.fav.size}</dd>
+      <dt>גיבוי אחרון</dt><dd>${lastBackup ? fmtDate(lastBackup) : 'עדיין לא בוצע גיבוי'}</dd>
+    </dl>
+    <div id="est-box" style="margin-top:12px"><span class="spinner"></span> בודק כמה מקום תפוס…</div>
+    <div id="persist-box" style="margin-top:8px"></div>
+  </section>
+  <section class="panel" aria-labelledby="h-backup">
+    <h2 id="h-backup">${icon('download')} גיבוי ושחזור</h2>
+    <p>הגיבוי הוא קובץ JSON אחד עם כל המתכונים האישיים, התמונות, הקטגוריות האישיות והמועדפים. שמרו אותו במקום בטוח (מחשב, דוא״ל או ענן).</p>
+    <div class="actions-row">
+      <button type="button" class="btn btn-primary" data-action="export-backup">${icon('download')} ייצוא גיבוי</button>
+      <button type="button" class="btn btn-soft" data-action="restore">${icon('upload')} שחזור / ייבוא מקובץ</button>
+    </div>
+    <p class="muted small" style="margin-top:12px">ייבוא לא יוצר כפילויות: מתכון שכבר קיים (לפי המזהה שלו, ואם אין מזהה – לפי השם) לא יתווסף שוב. אפשר לייבא כאן גם קובץ של מתכון בודד שחבר שלח.</p>
+  </section>
+  <section class="panel" aria-labelledby="h-newver">
+    <h2 id="h-newver">${icon('file')} קיבלתי גרסה חדשה של הקובץ</h2>
+    <p>כשמנהל הספר שולח גרסה חדשה, שמרו אותה <strong>באותה תיקייה ובאותו שם</strong> של הקובץ הקודם (החליפו אותו), ופתחו אותה באותו דפדפן. כך המתכונים האישיים שלך יישארו. בחלק מהדפדפנים האחסון של קובץ מקומי תלוי במיקום שלו, ולכן קובץ בתיקייה אחרת עלול "לא לראות" את המתכונים.</p>
+    <p>ליתר ביטחון: לפני שמחליפים את הקובץ, עושים גיבוי. אם אחרי הפתיחה המתכונים לא מופיעים, משחזרים מהגיבוי.</p>
+    <p class="muted small">גרסת המתכונים הכלליים בקובץ: ${S.generalBase.version}${S.generalBase.generatedAt ? ` · נוצרה ב-${fmtDate(S.generalBase.generatedAt)}` : ''}</p>
+  </section>
+  <section class="panel" aria-labelledby="h-admin">
+    <h2 id="h-admin">${icon('shield')} מצב מנהל</h2>
+    <p>מצב מנהל מאפשר לערוך את המתכונים והקטגוריות הכלליים ולהפיץ גרסה חדשה של הקובץ.</p>
+    <div class="actions-row">${S.admin ? `<a class="btn btn-sage" href="#/admin">לדף הניהול</a><button type="button" class="btn btn-soft" data-action="exit-admin">יציאה ממצב מנהל</button>` : `<button type="button" class="btn btn-soft" data-action="enter-admin">${icon('lock')} כניסה למצב מנהל</button>`}</div>
+  </section>
+  <section class="panel" aria-labelledby="h-test">
+    <h2 id="h-test">${icon('check')} בדיקה עצמית</h2>
+    <p>מריצה בדיקות לוגיקה (שינוי מנות, חיפוש, קטגוריות, גיבוי ועוד) על נתוני בדיקה זמניים. המתכונים שלך לא נפגעים.</p>
+    <a class="btn btn-soft" href="#selftest">הרצת בדיקה עצמית</a>
+  </section>`;
+  const est = await storageEstimate();
+  S.storageEst = est;
+  const box = $('#est-box');
+  if (box) {
+    if (est && est.quota) {
+      const pct = Math.min(100, (est.usage / est.quota) * 100);
+      box.innerHTML = `<p style="margin:0">מקום תפוס: <strong>${fmtBytes(est.usage)}</strong> מתוך כ-${fmtBytes(est.quota)} (${pct < 1 ? 'פחות מ-1' : pct.toFixed(0)}%)</p>
+        <div class="meter ${pct > 80 ? 'high' : ''}" role="progressbar" aria-label="מקום תפוס באחסון" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct.toFixed(0)}"><span style="width:${Math.max(pct, 1)}%"></span></div>
+        ${pct > 80 ? '<p class="fail">המקום עומד להיגמר. כדאי לגבות ולמחוק תמונות גדולות.</p>' : ''}`;
+    } else box.innerHTML = '<p class="muted" style="margin:0">הדפדפן לא מדווח כמה מקום תפוס.</p>';
+  }
+  const pbox = $('#persist-box');
+  if (pbox && navigator.storage && navigator.storage.persisted && S.store.kind === 'idb') {
+    let persisted = false; try { persisted = await navigator.storage.persisted(); } catch { /* ignore */ }
+    pbox.innerHTML = persisted
+      ? `<p class="pass" style="margin:0">${icon('check')} הדפדפן אישר שמירה קבועה: הוא לא ימחק את הנתונים מעצמו כשחסר מקום.</p>`
+      : `<p style="margin:0 0 8px">הדפדפן עדיין לא אישר שמירה קבועה, ולכן במצב של חוסר מקום הוא עלול למחוק נתונים מעצמו.</p><button type="button" class="btn btn-soft" data-action="persist">בקשת שמירה קבועה</button>`;
+  }
+};
+async function exportBackup() {
+  const data = await S.repo.exportData();
+  const blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+  downloadBlob(blob, `גיבוי-ספר-המתכונים-${todayStr()}.json`);
+  await S.repo.setMeta('lastBackupAt', new Date().toISOString());
+  S.backupDue = false; S.dismissed.add('backup');
+  toast(`הגיבוי ירד למחשב (${countLabel(data.recipes.length)}). שמרו אותו במקום בטוח.`);
+}
+async function importFromFile() {
+  const file = await pickFile('.json,application/json');
+  if (!file) return;
+  let obj;
+  try { obj = JSON.parse(await file.text()); } catch { toast('הקובץ אינו קובץ גיבוי תקין (JSON).', 'err'); return; }
+  try {
+    const res = await S.repo.importData(obj, { generalCategoryIds: new Set(S.general.categories.map(c => c.id)) });
+    await reloadMine();
+    toast(res.added ? `נוספו ${countLabel(res.added)}${res.skipped ? `. ${res.skipped} כבר היו קיימים ולא נוספו שוב` : ''}.` : `לא נוספו מתכונים חדשים${res.skipped ? ` – כל ${res.skipped} המתכונים כבר קיימים` : ''}.`);
+    render({ keepScroll: true });
+  } catch (e) { toast(e.message || String(e), 'err'); }
+}
+
+/* =========================================================================
+   Admin mode
+   ========================================================================= */
+async function enterAdmin() {
+  const v = await modal({
+    title: 'כניסה למצב מנהל',
+    html: `<label class="field" for="admin-code">קוד מנהל<input id="admin-code" type="password" autocomplete="off" inputmode="text"></label>
+      <p class="field-error" id="admin-err" hidden></p>
+      <p class="muted small">שימו לב: הקוד שמור בקובץ עצמו (כגיבוב), ולכן הוא מגן מפני טעויות, אבל אינו אבטחה של ממש.</p>`,
+    actions: [{ label: 'כניסה', value: 'ok', kind: 'btn-primary' }, { label: 'ביטול', value: 'cancel', kind: 'btn-soft' }],
+    init: dlg => $('#admin-code', dlg).focus(),
+    validate: async (val, dlg) => {
+      const inp = $('#admin-code', dlg);
+      if (await verifyAdminCode(inp.value, S.general.adminHash)) return true;
+      const e = $('#admin-err', dlg); e.textContent = 'הקוד שגוי. נסו שוב.'; e.hidden = false; inp.setAttribute('aria-invalid', 'true'); inp.select();
+      return false;
+    },
+  });
+  if (v !== 'ok') return;
+  S.admin = true; sessionSet('mrb-admin', '1'); updateAdminSlot();
+  toast('נכנסת למצב מנהל');
+  go('#/admin');
+}
+function exitAdmin() { S.admin = false; sessionSet('mrb-admin', null); updateAdminSlot(); toast('יצאת ממצב מנהל'); render({ keepScroll: true }); }
+VIEWS.admin = function viewAdmin() {
+  const v = $('#view');
+  if (!S.admin) {
+    v.innerHTML = `<div class="empty"><span class="big-emoji">🔒</span><p>הדף הזה זמין רק במצב מנהל.</p><div class="actions-row"><button type="button" class="btn btn-primary" data-action="enter-admin">כניסה למצב מנהל</button></div></div>`;
+    return;
+  }
+  const isDefault = S.general.adminHash === DEFAULT_ADMIN_HASH;
+  v.innerHTML = `
+  <div class="page-head"><h1>${icon('shield')} מצב מנהל</h1><span class="spacer"></span><button type="button" class="btn btn-soft" data-action="exit-admin">יציאה ממצב מנהל</button></div>
+  ${isDefault ? `<div class="banner strong">${icon('alert')}<div class="banner-body"><p><strong>חשוב: קוד המנהל הוא עדיין קוד ההתחלה (1234).</strong> כל מי שמקבל את הקובץ יכול לנחש אותו. החליפו אותו עכשיו בטופס למטה, ואחר כך צרו גרסה חדשה של הקובץ.</p></div></div>` : ''}
+  <section class="panel" aria-labelledby="h-trans">
+    <h2 id="h-trans">${icon('info')} חשוב לדעת</h2>
+    <p>הקוד נשמר בקובץ רק כגיבוב (SHA-256), לא כטקסט. הוא מונע שינויים בטעות במתכונים הכלליים, <strong>אבל אינו אבטחה של ממש</strong>: הקובץ נמצא אצל כולם, ומי שמבין בקוד יכול לשנות את העותק שלו. הוא לא יכול לשנות את העותקים של אחרים.</p>
+    <p>שינויים במצב מנהל נשמרים קודם רק בדפדפן הזה. כדי שכולם יקבלו אותם, יוצרים גרסה חדשה של הקובץ ושולחים אותה.</p>
+  </section>
+  <section class="panel" aria-labelledby="h-gen">
+    <h2 id="h-gen">${icon('file')} הפצת גרסה חדשה</h2>
+    <dl class="kv">
+      <dt>מתכונים כלליים</dt><dd>${S.general.recipes.length}</dd>
+      <dt>קטגוריות כלליות</dt><dd>${S.general.categories.length}</dd>
+      <dt>גרסת הקובץ הנוכחי</dt><dd>${S.generalBase.version}</dd>
+      <dt>מצב</dt><dd>${generalHasUnpublished() ? '<span class="fail">יש שינויים שעדיין לא הופצו</span>' : S.generalDraft ? 'השינויים נכללו בקובץ האחרון שנוצר' : 'אין שינויים'}</dd>
+    </dl>
+    <ol style="margin:14px 0">
+      <li>לוחצים על "יצירת גרסה חדשה של הקובץ". יורד קובץ בשם <code>ספר-המתכונים-${todayStr()}.html</code>.</li>
+      <li>שולחים אותו לכולם (וואטסאפ, דוא״ל, דרייב).</li>
+      <li>כל אחד שומר אותו במקום הקובץ הקודם, באותה תיקייה ובאותו שם, ופותח באותו דפדפן. המתכונים האישיים נשארים.</li>
+    </ol>
+    <div class="actions-row">
+      <button type="button" class="btn btn-primary btn-big" data-action="gen-file">${icon('download')} יצירת גרסה חדשה של הקובץ</button>
+      ${S.generalDraft ? `<button type="button" class="btn btn-danger" data-action="discard-general">ביטול השינויים שלא הופצו</button>` : ''}
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="h-manage">
+    <h2 id="h-manage">${icon('edit')} ניהול התוכן הכללי</h2>
+    <div class="actions-row">
+      <a class="btn btn-soft" href="#/new?target=general">${icon('plus')} מתכון כללי חדש</a>
+      <a class="btn btn-soft" href="#/?src=general">לרשימת המתכונים הכלליים</a>
+      <a class="btn btn-soft" href="#/categories">${icon('tag')} ניהול קטגוריות כלליות</a>
+    </div>
+    <p class="muted small" style="margin-top:10px">כדי להעביר מתכון שלך למאגר הכללי, פותחים אותו ולוחצים "העברה למתכונים הכלליים".</p>
+  </section>
+  <section class="panel" aria-labelledby="h-code">
+    <h2 id="h-code">${icon('lock')} החלפת קוד המנהל</h2>
+    <form id="code-form" class="form-stack" novalidate style="max-width:420px">
+      <label class="field" for="code1">קוד חדש (לפחות 4 תווים)<input id="code1" type="password" autocomplete="new-password"></label>
+      <label class="field" for="code2">הקוד החדש שוב<input id="code2" type="password" autocomplete="new-password"></label>
+      <p class="field-error" id="code-err" hidden></p>
+      <div><button type="submit" class="btn btn-primary">שמירת הקוד החדש</button></div>
+      <p class="muted small">הקוד החדש פועל מיד בדפדפן הזה, ונכנס לתוקף אצל כולם בגרסה החדשה של הקובץ.</p>
+    </form>
+  </section>`;
+  $('#code-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const a = $('#code1').value.trim(), b = $('#code2').value.trim(), err = $('#code-err');
+    const fail = m => { err.textContent = m; err.hidden = false; };
+    if (a.length < 4) return fail('הקוד צריך להיות באורך 4 תווים לפחות.');
+    if (a !== b) return fail('שני הקודים לא זהים.');
+    if (a === '1234') return fail('בחרו קוד שונה מקוד ההתחלה.');
+    S.general.adminHash = await sha256Hex(a);
+    await saveGeneralDraft();
+    toast('קוד המנהל הוחלף. כדי שיחול אצל כולם, צרו והפיצו גרסה חדשה של הקובץ.');
+    S.dismissed.add('defcode');
+    render({ keepScroll: true });
+  });
+  if (isDefault) setTimeout(() => { const c = $('#code1'); if (c) c.focus(); }, 50);
+};
+async function generateFile() {
+  const data = { ...deepClone(S.general), format: 'my-recipe-book/general', version: (S.generalBase.version || 1) + 1, generatedAt: new Date().toISOString() };
+  const html = buildFileHtml(data);
+  const name = `ספר-המתכונים-${todayStr()}.html`;
+  downloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), name);
+  S.generalDraft = { ...(S.generalDraft || { baseVersion: S.generalBase.version, data: S.general, changedAt: new Date(0).toISOString() }), exportedAt: new Date().toISOString() };
+  await S.repo.setMeta('generalDraft', S.generalDraft);
+  await modal({
+    title: 'הגרסה החדשה נוצרה ✓',
+    html: `<p>הקובץ <strong>${esc(name)}</strong> ירד למחשב (גרסה ${data.version}, ${countLabel(data.recipes.length)} כלליים).</p>
+      <p>מה עכשיו:</p><ol><li>שלחו את הקובץ לכל מי שמשתמש בספר.</li><li>בקשו מהם לשמור אותו במקום הקובץ הקודם – <strong>באותה תיקייה ובאותו שם</strong> – ולפתוח באותו דפדפן.</li><li>גם אתם: החליפו את הקובץ שלכם בגרסה החדשה.</li></ol>`,
+  });
+  render({ keepScroll: true });
+}
+async function discardGeneral() {
+  if (!await confirmDialog('ביטול השינויים', 'לבטל את כל השינויים במתכונים ובקטגוריות הכלליים שנעשו בדפדפן הזה, ולחזור למה שיש בקובץ?', 'ביטול השינויים', true)) return;
+  await S.repo.setMeta('generalDraft', null);
+  S.generalDraft = null; S.general = deepClone(S.generalBase);
+  toast('השינויים בוטלו');
+  render({ keepScroll: true });
+}
+
+/* =========================================================================
+   Recipe actions
+   ========================================================================= */
+async function toggleFav(id) {
+  const on = await S.repo.toggleFavorite(id);
+  if (on) S.fav.add(id); else S.fav.delete(id);
+  $$(`.fav-btn[data-id="${CSS.escape(id)}"]`).forEach(b => {
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', on ? 'הסרה מהמועדפים' : 'הוספה למועדפים');
+    b.innerHTML = icon('heart', on ? 'filled' : '');
+  });
+  toast(on ? 'נוסף למועדפים ❤️' : 'הוסר מהמועדפים');
+  if (S.route.view === 'favorites') render({ keepScroll: true });
+}
+async function deleteRecipe(id) {
+  const r = findRecipe(id); if (!r) return;
+  if (r.source === 'general' && !S.admin) return;
+  const ok = await confirmDialog('מחיקת מתכון', `למחוק את המתכון „${esc(r.title)}”?${r.source === 'general' ? ' הוא יימחק מהמאגר הכללי (ייכנס לתוקף אצל כולם בגרסה הבאה של הקובץ).' : ' אי אפשר לבטל את הפעולה.'}`, 'מחיקה', true);
+  if (!ok) return;
+  if (r.source === 'general') {
+    S.general.recipes = S.general.recipes.filter(x => x.id !== id);
+    await saveGeneralDraft();
+    if (S.fav.has(id)) await S.repo.toggleFavorite(id);
+  } else await S.repo.deleteRecipe(id);
+  await reloadMine();
+  toast('המתכון נמחק');
+  location.hash = '#/';
+}
+async function toMine(id) {
+  const r = findRecipe(id); if (!r) return;
+  const c = await copyToMine(S.repo, r);
+  await reloadMine();
+  toast('המתכון הועתק למתכונים שלך. עכשיו אפשר לערוך אותו.');
+  location.hash = '#/recipe/' + encodeURIComponent(c.id);
+}
+async function duplicateRecipe(id) {
+  const r = findRecipe(id); if (!r) return;
+  const c = await copyToMine(S.repo, r, ' (עותק)');
+  await reloadMine();
+  toast('נוצר עותק של המתכון');
+  location.hash = '#/edit/' + encodeURIComponent(c.id);
+}
+async function moveToGeneral(id) {
+  const r = findRecipe(id); if (!r || r.source !== 'mine' || !S.admin) return;
+  const personalCats = (r.categoryIds || []).filter(c => !S.general.categories.some(g => g.id === c));
+  const ok = await confirmDialog('העברה למתכונים הכלליים', `להעביר את „${esc(r.title)}” למאגר הכללי? הוא יוסר מהמתכונים האישיים שלך ויופיע כמתכון כללי.${personalCats.length ? ' קטגוריות אישיות לא עוברות למאגר הכללי.' : ''} כדי שכולם יקבלו אותו, צריך אחר כך ליצור גרסה חדשה של הקובץ.`, 'העברה');
+  if (!ok) return;
+  let image = '';
+  if (r.image) {
+    const im = await S.store.get('images', r.image);
+    const blob = im ? (im.blob || dataURLtoBlob(im.dataUrl)) : null;
+    if (blob) image = await blobToDataURL(await processImage(blob, 1000, 0.75));
+  }
+  const g = sanitizeRecipe({ ...r, id: uid('g-'), source: 'general', image, categoryIds: (r.categoryIds || []).filter(c => !personalCats.includes(c)) });
+  S.general.recipes.push(g);
+  await saveGeneralDraft();
+  const wasFav = S.fav.has(r.id);
+  await S.repo.deleteRecipe(r.id);
+  if (wasFav) await S.repo.toggleFavorite(g.id);
+  await reloadMine();
+  toast('המתכון הועבר למאגר הכללי');
+  location.hash = '#/recipe/' + encodeURIComponent(g.id);
+}
+async function exportOne(id) {
+  const r = findRecipe(id); if (!r) return;
+  let data;
+  if (r.source === 'mine') data = await S.repo.exportData([id]);
+  else data = { format: 'my-recipe-book/recipe', formatVersion: 1, exportedAt: new Date().toISOString(), recipes: [deepClone(r)], categories: [], favorites: [] };
+  downloadBlob(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }), `מתכון-${safeFileName(r.title)}.json`);
+  toast('קובץ המתכון ירד. שלחו אותו לחבר, והוא יוכל לייבא אותו בדף "גיבוי והגדרות".');
+}
+
+/* =========================================================================
+   Global event delegation
+   ========================================================================= */
+const ACTIONS = {
+  'skip': () => { const v = $('#view'); v.focus(); },
+  'back': () => { if (history.length > 1) history.back(); else go('#/'); },
+  'fav': el => toggleFav(el.dataset.id),
+  'tab': el => setHomeParams({ src: el.dataset.src === 'all' ? '' : el.dataset.src }),
+  'pick-cat': el => { setHomeParams({ cat: el.dataset.id }, true); const f = $('#filters'); if (f) f.open = true; const r = $('#results'); if (r) r.scrollIntoView({ block: 'start' }); },
+  'clear-filters': () => { setHomeParams({ q: '', cat: '', grp: '', fav: '', recent: '', sort: '' }); const q = $('#q'); if (q) { q.value = ''; q.focus(); } },
+  'clear-one': el => { setHomeParams({ [el.dataset.key]: '' }); if (el.dataset.key === 'q') { const q = $('#q'); if (q) q.value = ''; } },
+  'dismiss': el => { S.dismissed.add(el.dataset.key); const b = el.closest('.banner'); if (b) b.remove(); },
+  'restore': () => importFromFile(),
+  'restore-dismiss': async el => { S.restoreDismissed = true; await S.repo.setMeta('restoreDismissed', true); const b = el.closest('.banner'); if (b) b.remove(); },
+  'export-backup': () => exportBackup().then(() => { const b = $('[data-banner="backup"]'); if (b) b.remove(); if (S.route.view === 'backup') render({ keepScroll: true }); }),
+  'snooze-backup': async el => { await S.repo.setMeta('backupSnoozeUntil', Date.now() + 7 * DAY); S.backupDue = false; const b = el.closest('.banner'); if (b) b.remove(); },
+  'persist': async () => {
+    let ok = false; try { ok = await navigator.storage.persist(); } catch { ok = false; }
+    toast(ok ? 'הדפדפן אישר שמירה קבועה ✓' : 'הדפדפן לא אישר כרגע. אפשר לנסות שוב אחרי שימוש נוסף, או להוסיף את הדף לסימניות.', ok ? 'ok' : 'err');
+    render({ keepScroll: true });
+  },
+  'enter-admin': () => enterAdmin(),
+  'exit-admin': () => exitAdmin(),
+  'gen-file': () => generateFile(),
+  'discard-general': () => discardGeneral(),
+  'print': () => window.print(),
+  'copy-text': async el => { const r = findRecipe(el.dataset.id); const ok = r && await copyText(recipeToText(r, S.scale && S.scale.id === r.id ? currentFactor() : 1)); toast(ok ? 'המתכון הועתק כטקסט 📋' : 'ההעתקה לא הצליחה בדפדפן הזה', ok ? 'ok' : 'err'); },
+  'share': async el => { const r = findRecipe(el.dataset.id); if (!r) return; try { await navigator.share({ title: r.title, text: recipeToText(r, currentFactor()) }); } catch (e) { if (e && e.name !== 'AbortError') toast('השיתוף לא הצליח', 'err'); } },
+  'export-one': el => exportOne(el.dataset.id),
+  'duplicate': el => duplicateRecipe(el.dataset.id),
+  'to-mine': el => toMine(el.dataset.id),
+  'to-general': el => moveToGeneral(el.dataset.id),
+  'delete': el => deleteRecipe(el.dataset.id),
+  'serv-minus': () => { if (S.scale.cur > 1) { S.scale.cur--; refreshScale(); } },
+  'serv-plus': () => { if (S.scale.cur < 999) { S.scale.cur++; refreshScale(); } },
+  'serv-reset': () => { S.scale.cur = S.scale.base; refreshScale(); },
+  'serv-mult': el => { S.scale.mult = Number(el.dataset.m); refreshScale(); },
+  // form
+  'form-cancel': async () => {
+    if (F && F.dirty) {
+      if (!await confirmDialog('לצאת בלי לשמור?', 'יש בטופס שינויים שעדיין לא נשמרו. אם יוצאים עכשיו, הם יימחקו.', 'יציאה בלי שמירה', true)) return;
+      F.dirty = false; await S.repo.setMeta('formDraft', null);
+    }
+    go(F && F.recipeId ? '#/recipe/' + encodeURIComponent(F.recipeId) : '#/');
+  },
+  'open-paste': () => openPasteModal(),
+  'ing-add': () => { F.ingredients.push(emptyIng()); renderIngList(); markDirty(); $(`#ing-a-${F.ingredients.length - 1}`).focus(); },
+  'ing-del': el => { const i = +el.dataset.i; F.ingredients.splice(i, 1); if (!F.ingredients.length) F.ingredients.push(emptyIng()); renderIngList(); markDirty(); const n = $(`#ing-a-${Math.min(i, F.ingredients.length - 1)}`); if (n) n.focus(); },
+  'ing-up': el => moveRow(F.ingredients, +el.dataset.i, -1, renderIngList, 'ing-up'),
+  'ing-down': el => moveRow(F.ingredients, +el.dataset.i, 1, renderIngList, 'ing-down'),
+  'step-add': () => { F.steps.push(''); renderStepList(); markDirty(); $(`#step-${F.steps.length - 1}`).focus(); },
+  'step-del': el => { const i = +el.dataset.i; F.steps.splice(i, 1); if (!F.steps.length) F.steps.push(''); renderStepList(); markDirty(); const n = $(`#step-${Math.min(i, F.steps.length - 1)}`); if (n) n.focus(); },
+  'step-up': el => moveRow(F.steps, +el.dataset.i, -1, renderStepList, 'step-up'),
+  'step-down': el => moveRow(F.steps, +el.dataset.i, 1, renderStepList, 'step-down'),
+  'img-pick': () => chooseImage(false),
+  'img-cam': () => chooseImage(true),
+  'img-remove': () => { if (F.image.kind === 'new' && F.image.url) URL.revokeObjectURL(F.image.url); F.image = { kind: 'none' }; renderImagePreview(); markDirty(); toast('התמונה תוסר כשתשמרו'); },
+  'draft-restore': async () => {
+    const d = await S.repo.getMeta('formDraft', null); if (!d || !d.data) return;
+    const data = d.data;
+    F = { ...F, ...data, key: F.key, recipeId: F.recipeId };
+    if (data.image && data.image.kind === 'new' && data.image.blob) F.image = { kind: 'new', blob: data.image.blob, url: URL.createObjectURL(data.image.blob) };
+    else if (!data.image || (data.image.kind === 'new')) F.image = F.recipeId ? formStateFrom(findRecipe(F.recipeId)).image : { kind: 'none' };
+    const snap = F; renderForm(); F = snap; F.dirty = true;
+    toast('הטיוטה שוחזרה');
+  },
+  'draft-discard': async () => { await S.repo.setMeta('formDraft', null); $('#draft-slot').innerHTML = ''; toast('הטיוטה נמחקה'); },
+  // categories
+  'cat-new': () => catModal(null),
+  'cat-edit': el => catModal(allCats().find(c => c.id === el.dataset.id)),
+  'cat-del': el => deleteCat(el.dataset.id),
+  'cat-up': el => moveCat(el.dataset.id, -1),
+  'cat-down': el => moveCat(el.dataset.id, 1),
+};
+function moveRow(arr, i, dir, rerender, action) {
+  const j = i + dir; if (j < 0 || j >= arr.length) return;
+  [arr[i], arr[j]] = [arr[j], arr[i]];
+  rerender(); markDirty();
+  const b = $(`[data-action="${action}"][data-i="${j}"]`);
+  if (b && !b.disabled) b.focus(); else { const o = $(`[data-action="${dir < 0 ? action.replace('up', 'down') : action.replace('down', 'up')}"][data-i="${j}"]`); if (o) o.focus(); }
+}
+async function chooseImage(camera) {
+  const file = await pickFile('image/*', camera ? 'environment' : null);
+  if (!file) return;
+  if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|gif|heic|heif|bmp|avif)$/i.test(file.name)) { toast('הקובץ שנבחר אינו תמונה', 'err'); return; }
+  const st = $('#img-status'); if (st) st.innerHTML = '<span class="spinner"></span> מעבד את התמונה…';
+  try {
+    const { max, q } = imgSettings();
+    const blob = await processImage(file, max, q);
+    if (F.image.kind === 'new' && F.image.url) URL.revokeObjectURL(F.image.url);
+    F.image = { kind: 'new', blob, url: URL.createObjectURL(blob) };
+    await renderImagePreview(); markDirty();
+    if (st) st.textContent = `התמונה מוכנה (${fmtBytes(blob.size)})`;
+  } catch (e) {
+    if (st) st.textContent = '';
+    toast('לא הצלחנו לקרוא את התמונה. נסו קובץ JPG או PNG.', 'err');
+  }
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-action]');
+  if (!el || el.disabled) return;
+  const fn = ACTIONS[el.dataset.action];
+  if (!fn) return;
+  e.preventDefault();
+  Promise.resolve().then(() => fn(el, e)).catch(err => toast('משהו השתבש: ' + (err.message || err), 'err'));
+});
+
+/* =========================================================================
+   Self test (#selftest)
+   ========================================================================= */
+function testRecipe(over = {}) {
+  return sanitizeRecipe({
+    id: 't-' + Math.random().toString(36).slice(2, 8), title: 'מתכון בדיקה', description: 'תיאור', preparationTime: 10, cookingTime: 20, servings: 4, notes: '',
+    categoryIds: [], ingredients: [{ amount: '2', unit: 'כוסות', name: 'קמח' }], steps: ['לערבב'], ...over,
+  });
+}
+async function runSelfTests() {
+  const T = [];
+  const add = (group, name, fn) => T.push({ group, name, fn });
+  const eq = (a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`ציפינו ל-${JSON.stringify(b)} וקיבלנו ${JSON.stringify(a)}`); return `התקבל ${JSON.stringify(a)}`; };
+  const ok = (c, msg) => { if (!c) throw new Error(msg || 'התנאי לא התקיים'); return 'תקין'; };
+
+  add('שינוי מנות', '2 → 4 כשמכפילים ב-2', () => eq(scaleAmount('2', 2), '4'));
+  add('שינוי מנות', '½ → 1 כשמכפילים ב-2', () => eq(scaleAmount('½', 2), '1'));
+  add('שינוי מנות', '"2-3" → "4–6"', () => eq(scaleAmount('2-3', 2), '4–6'));
+  add('שינוי מנות', '"לפי הטעם" לא משתנה', () => eq(scaleAmount('לפי הטעם', 2), 'לפי הטעם'));
+  add('שינוי מנות', '1 1/2 × 2 = 3', () => eq(scaleAmount('1 1/2', 2), '3'));
+  add('שינוי מנות', '1½ × ½ = ¾', () => eq(scaleAmount('1½', 0.5), '¾'));
+  add('שינוי מנות', '"חצי" × 2 = 1', () => eq(scaleAmount('חצי', 2), '1'));
+  add('שינוי מנות', 'תצוגה בתווי שבר: 0.5 → ½, 1.25 → 1¼', () => eq([formatQty(0.5), formatQty(1.25)], ['½', '1¼']));
+  add('שינוי מנות', 'הכמות המקורית נשמרת כשהיחס הוא 1', () => eq(scaleAmount('1 1/2', 1), '1 1/2'));
+  add('שינוי מנות', '4 מנות → 6: "1 כוס" → "1½"', () => eq(scaleAmount('1', 6 / 4), '1½'));
+
+  add('קטגוריות', 'מתכון בשתי קטגוריות מופיע בשתיהן ונשמר פעם אחת', async () => {
+    const repo = makeRepo(new MemoryStore());
+    await repo.saveCategory({ id: 'c1', name: 'סלטים', group: 'shabbat', icon: '🥗', sortOrder: 1 });
+    await repo.saveCategory({ id: 'c2', name: 'ארוחת ערב', group: 'weekday', icon: '🥪', sortOrder: 1 });
+    await repo.saveRecipe(testRecipe({ id: 't1', title: 'סלט בדיקה', categoryIds: ['c1', 'c2', 'c1'] }));
+    const recs = await repo.listRecipes();
+    const ctx = { cats: new Map((await repo.listCategories()).map(c => [c.id, c])), favorites: new Set() };
+    ok(recs.length === 1, 'נשמרו ' + recs.length + ' רשומות');
+    eq(recs[0].categoryIds, ['c1', 'c2']);
+    ok(filterRecipes(recs, { cat: 'c1' }, ctx).length === 1, 'לא מופיע בקטגוריה הראשונה');
+    ok(filterRecipes(recs, { cat: 'c2' }, ctx).length === 1, 'לא מופיע בקטגוריה השנייה');
+    ok(filterRecipes(recs, { grp: 'shabbat' }, ctx).length === 1 && filterRecipes(recs, { grp: 'weekday' }, ctx).length === 1, 'סינון לפי שבת/יום חול');
+    return 'רשומה אחת, מופיעה ב-2 קטגוריות';
+  });
+  add('קטגוריות', 'מחיקת קטגוריה אחת משאירה את המתכון בשנייה', async () => {
+    const repo = makeRepo(new MemoryStore());
+    await repo.saveCategory({ id: 'c1', name: 'א', group: 'shabbat', sortOrder: 1 });
+    await repo.saveCategory({ id: 'c2', name: 'ב', group: 'weekday', sortOrder: 1 });
+    await repo.saveRecipe(testRecipe({ id: 't1', categoryIds: ['c1', 'c2'] }));
+    await repo.deleteCategory('c1');
+    const recs = await repo.listRecipes();
+    const ctx = { cats: new Map((await repo.listCategories()).map(c => [c.id, c])), favorites: new Set() };
+    ok(recs.length === 1, 'המתכון נמחק!');
+    eq(recs[0].categoryIds, ['c2']);
+    ok(filterRecipes(recs, { cat: 'c2' }, ctx).length === 1);
+    return 'המתכון נשאר, רק בקטגוריה ב';
+  });
+
+  const fixtures = () => {
+    const cats = new Map([['k1', { id: 'k1', name: 'מנה אחרונה', group: 'shabbat' }], ['k2', { id: 'k2', name: 'ארוחת בוקר', group: 'weekday' }]]);
+    const list = [
+      testRecipe({ id: 's1', title: 'שקשוקה ירוקה', ingredients: [{ amount: '4', unit: '', name: 'ביצים' }, { amount: '1', unit: 'צרור', name: 'תרד' }], categoryIds: ['k2'], source: 'mine' }),
+      testRecipe({ id: 's2', title: 'עוף בתנור', ingredients: [{ amount: '3', unit: 'ענפי', name: 'רוזמרין' }, { amount: '1', unit: 'כפית', name: 'חרדל דיז׳ון' }], source: 'general' }),
+      testRecipe({ id: 's3', title: 'עוגת שוקולד', description: 'עוגה בחושה', ingredients: [{ amount: '200', unit: 'גרם', name: 'שוקולד מריר' }], categoryIds: ['k1'] }),
+    ];
+    return { list, ctx: { cats, favorites: new Set(['s3']) } };
+  };
+  add('חיפוש', 'חיפוש לפי שם', () => { const { list, ctx } = fixtures(); return eq(filterRecipes(list, { q: 'שקשוקה' }, ctx).map(r => r.id), ['s1']); });
+  add('חיפוש', 'חיפוש לפי מצרך', () => { const { list, ctx } = fixtures(); return eq(filterRecipes(list, { q: 'רוזמרין' }, ctx).map(r => r.id), ['s2']); });
+  add('חיפוש', 'מתעלם מניקוד', () => { const { list, ctx } = fixtures(); return eq(filterRecipes(list, { q: 'שַׁקְשׁוּקָה' }, ctx).map(r => r.id), ['s1']); });
+  add('חיפוש', 'מתעלם מגרשיים', () => { const { list, ctx } = fixtures(); return eq(filterRecipes(list, { q: "דיז'ון" }, ctx).map(r => r.id), ['s2']); });
+  add('חיפוש', 'כל מילה בשאילתה חייבת להופיע', () => { const { list, ctx } = fixtures(); eq(filterRecipes(list, { q: 'עוף רוזמרין' }, ctx).map(r => r.id), ['s2']); return eq(filterRecipes(list, { q: 'עוף שוקולד' }, ctx).length, 0); });
+  add('חיפוש', 'חיפוש לפי קטגוריה ותיאור', () => { const { list, ctx } = fixtures(); eq(filterRecipes(list, { q: 'מנה אחרונה' }, ctx).map(r => r.id), ['s3']); return eq(filterRecipes(list, { q: 'בחושה' }, ctx).map(r => r.id), ['s3']); });
+  add('חיפוש', 'סינון מקור ומועדפים', () => { const { list, ctx } = fixtures(); eq(filterRecipes(list, { src: 'general' }, ctx).map(r => r.id), ['s2']); return eq(filterRecipes(list, { fav: '1' }, ctx).map(r => r.id), ['s3']); });
+
+  add('מועדפים', 'סימון והסרה', async () => {
+    const repo = makeRepo(new MemoryStore());
+    ok(await repo.toggleFavorite('x1') === true, 'הסימון לא הצליח');
+    eq(await repo.getFavorites(), ['x1']);
+    ok(await repo.toggleFavorite('x1') === false, 'ההסרה לא הצליחה');
+    return eq(await repo.getFavorites(), []);
+  });
+
+  const PASTE = 'עוגת שוקולד\nעוגה פשוטה וטעימה\n4 מנות\nמצרכים:\n2 כוסות קמח\n½ כפית מלח\nחצי כוס סוכר\n3 ביצים\n1 1/2 כוסות חלב\n2-3 שיני שום\nאופן ההכנה:\n1. מחממים תנור ל-180 מעלות.\n2) מערבבים את כל המצרכים.\n3. אופים 30 דקות.';
+  add('הדבקת טקסט', 'הכותרת הראשונה הופכת לשם המתכון', () => eq(parseRecipeText(PASTE).title, 'עוגת שוקולד'));
+  add('הדבקת טקסט', 'פירוק מצרכים לכמות, יחידה ושם', () => {
+    const p = parseRecipeText(PASTE);
+    return eq(p.ingredients, [
+      { amount: '2', unit: 'כוסות', name: 'קמח' }, { amount: '½', unit: 'כפית', name: 'מלח' }, { amount: '½', unit: 'כוס', name: 'סוכר' },
+      { amount: '3', unit: '', name: 'ביצים' }, { amount: '1 1/2', unit: 'כוסות', name: 'חלב' }, { amount: '2-3', unit: 'שיני', name: 'שום' }]);
+  });
+  add('הדבקת טקסט', 'שורות ממוספרות הופכות לשלבים', () => eq(parseRecipeText(PASTE).steps, ['מחממים תנור ל-180 מעלות.', 'מערבבים את כל המצרכים.', 'אופים 30 דקות.']));
+  add('הדבקת טקסט', 'תיאור ומספר מנות', () => { const p = parseRecipeText(PASTE); return eq([p.description, p.servings], ['עוגה פשוטה וטעימה', 4]); });
+  add('הדבקת טקסט', 'טקסט בלי כותרות (כמו מוואטסאפ)', () => {
+    const p = parseRecipeText('*פנקייק מהיר*\n• 1 כוס קמח\n• כוס וחצי חלב\n• ביצה אחת\n1) מערבבים\n2) מטגנים');
+    eq(p.title, 'פנקייק מהיר');
+    eq(p.ingredients, [{ amount: '1', unit: 'כוס', name: 'קמח' }, { amount: '1½', unit: 'כוס', name: 'חלב' }, { amount: '1', unit: '', name: 'ביצה' }]);
+    return eq(p.steps, ['מערבבים', 'מטגנים']);
+  });
+  add('הדבקת טקסט', 'העתקה כטקסט ← הדבקה מחזירה אותו מתכון', () => {
+    const r = testRecipe({ title: 'בדיקת סבב', ingredients: [{ amount: '2', unit: 'כפות', name: 'שמן' }, { amount: 'לפי הטעם', unit: '', name: 'מלח' }], steps: ['שלב א', 'שלב ב'] });
+    const p = parseRecipeText(recipeToText(r));
+    eq(p.title, 'בדיקת סבב'); eq(p.steps, ['שלב א', 'שלב ב']);
+    return eq(p.ingredients[0], { amount: '2', unit: 'כפות', name: 'שמן' });
+  });
+
+  add('גיבוי', 'ייצוא וייבוא חוזר בלי כפילויות', async () => {
+    const a = makeRepo(new MemoryStore());
+    const img = await a.putImage(new Blob([new Uint8Array([137, 80, 78, 71, 1, 2, 3])], { type: 'image/png' }));
+    await a.saveCategory({ id: 'c-x', name: 'חגים', group: 'חגים', icon: '🍯', sortOrder: 1 });
+    await a.saveRecipe(testRecipe({ id: 'b1', title: 'מתכון א', image: img, categoryIds: ['c-x'] }));
+    await a.saveRecipe(testRecipe({ id: 'b2', title: 'מתכון ב' }));
+    await a.toggleFavorite('b1');
+    const dump = JSON.parse(JSON.stringify(await a.exportData()));
+    ok(dump.recipes.length === 2 && String(dump.recipes.find(r => r.id === 'b1').image).startsWith('data:image/png'), 'התמונה לא יוצאה כ-data URL');
+    eq((await a.importData(dump)).added, 0);
+    const b = makeRepo(new MemoryStore());
+    eq((await b.importData(dump)).added, 2);
+    eq((await b.importData(dump)).added, 0);
+    const recs = await b.listRecipes();
+    ok(recs.length === 2, 'מספר מתכונים אחרי ייבוא כפול: ' + recs.length);
+    const r1 = recs.find(r => r.id === 'b1');
+    ok(r1 && await b.store.get('images', r1.image), 'התמונה לא שוחזרה');
+    eq(await b.getFavorites(), ['b1']);
+    eq((await b.listCategories()).map(c => c.name), ['חגים']);
+    return '2 מתכונים, תמונה, קטגוריה ומועדף שוחזרו; ייבוא חוזר הוסיף 0';
+  });
+  add('גיבוי', 'מתכון בלי מזהה מזוהה לפי השם', async () => {
+    const a = makeRepo(new MemoryStore());
+    await a.saveRecipe(testRecipe({ id: 'n1', title: 'עוגת גבינה' }));
+    const res = await a.importData({ recipes: [{ title: 'עוגת גבינה', ingredients: [], steps: [] }, { title: 'מתכון אחר', ingredients: [], steps: [] }] });
+    return eq([res.added, res.skipped], [1, 1]);
+  });
+  add('גיבוי', 'קובץ מתכון בודד לשיתוף', async () => {
+    const a = makeRepo(new MemoryStore());
+    await a.saveRecipe(testRecipe({ id: 'o1', title: 'לשליחה' })); await a.saveRecipe(testRecipe({ id: 'o2', title: 'לא לשליחה' }));
+    const one = await a.exportData(['o1']);
+    eq(one.recipes.map(r => r.title), ['לשליחה']);
+    const friend = makeRepo(new MemoryStore());
+    return eq((await friend.importData(JSON.parse(JSON.stringify(one)))).added, 1);
+  });
+
+  add('מצב מנהל', 'SHA-256 פנימי תקין (וקטורי בדיקה)', () => {
+    eq(sha256Fallback('abc'), 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+    return eq(sha256Fallback(''), 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');
+  });
+  add('מצב מנהל', 'גיבוב זהה ב-WebCrypto ובמימוש הפנימי', async () => {
+    const s = 'ספר מתכונים 1234 ✓';
+    const viaApi = await sha256Hex(s);
+    eq(viaApi, sha256Fallback(s));
+    return (window.isSecureContext && crypto.subtle) ? 'WebCrypto זמין ותואם' : 'WebCrypto לא זמין כאן – נעשה שימוש במימוש הפנימי';
+  });
+  add('מצב מנהל', 'קוד שגוי נדחה', async () => ok(!(await verifyAdminCode('0000', DEFAULT_ADMIN_HASH)), 'קוד שגוי התקבל!'));
+  add('מצב מנהל', 'קוד נכון מתקבל', async () => ok(await verifyAdminCode('1234', DEFAULT_ADMIN_HASH), 'קוד נכון נדחה!'));
+
+  add('גרסה חדשה של הקובץ', 'הקובץ שנוצר כולל את המתכונים הכלליים המעודכנים', () => {
+    const data = deepClone(S.generalBase);
+    data.version = (data.version || 1) + 1;
+    data.adminHash = sha256Fallback('9876');
+    const closeTag = '<' + '/script>';
+    data.recipes.push(testRecipe({ id: 'g-selftest', title: 'מתכון ' + closeTag + ' לבדיקת קובץ', source: 'general' }));
+    const html = buildFileHtml(data);
+    ok(html.startsWith('<!DOCTYPE html>'), 'חסר DOCTYPE');
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const parsed = JSON.parse(doc.getElementById('general-recipes').textContent);
+    ok(parsed.recipes.some(r => r.id === 'g-selftest' && r.title.includes(closeTag)),'המתכון החדש לא נמצא בקובץ');
+    eq(parsed.version, data.version);
+    eq(parsed.adminHash, data.adminHash);
+    ok(doc.querySelectorAll('script').length === 2, 'מבנה הסקריפטים השתנה');
+    ok(doc.getElementById('shell').querySelector('.site-header') === null, 'הקובץ כולל ממשק מרונדר במקום המקור');
+    return `גרסה ${parsed.version}, ${countLabel(parsed.recipes.length)}, ${(html.length / 1024).toFixed(0)}KB`;
+  });
+  add('העתקה', 'מתכון כללי שהועתק הופך לאישי עם מזהה חדש', async () => {
+    const repo = makeRepo(new MemoryStore());
+    const g = testRecipe({ id: 'g-orig', source: 'general', image: 'data:image/png;base64,iVBORw0KGgo=' });
+    const c = await copyToMine(repo, g);
+    ok(c.id !== g.id, 'המזהה לא השתנה'); eq(c.source, 'mine');
+    ok(c.image && !c.image.startsWith('data:') && await repo.store.get('images', c.image), 'התמונה לא הועתקה לאחסון');
+    return eq((await repo.listRecipes()).length, 1);
+  });
+
+  const out = [];
+  for (const t of T) {
+    try { const d = await t.fn(); out.push({ ...t, pass: true, detail: d || '' }); }
+    catch (e) { out.push({ ...t, pass: false, detail: e.message || String(e) }); }
+  }
+  return out;
+}
+VIEWS.selftest = async function viewSelftest() {
+  const v = $('#view');
+  v.innerHTML = `<div class="page-head"><h1>בדיקה עצמית</h1></div><p><span class="spinner"></span> מריץ בדיקות…</p>`;
+  const res = await runSelfTests();
+  const failed = res.filter(r => !r.pass).length;
+  document.body.dataset.selftest = failed ? 'fail' : 'pass';
+  v.innerHTML = `<div class="page-head"><h1>בדיקה עצמית</h1><span class="spacer"></span><a class="btn btn-soft" href="#/">חזרה לספר</a><button type="button" class="btn btn-primary" onclick="location.reload()">הרצה מחדש</button></div>
+    <div class="banner ${failed ? 'strong' : 'info'}">${icon(failed ? 'alert' : 'check')}<div class="banner-body"><p id="selftest-summary"><strong>${failed ? `${failed} בדיקות נכשלו` : 'כל הבדיקות עברו בהצלחה'}</strong> · ${res.length - failed} מתוך ${res.length} הצליחו. הבדיקות רצות על אחסון זמני בזיכרון ולא נוגעות במתכונים שלך.</p></div></div>
+    <div class="table-wrap"><table class="results"><thead><tr><th scope="col">#</th><th scope="col">נושא</th><th scope="col">בדיקה</th><th scope="col">תוצאה</th><th scope="col">פרטים</th></tr></thead><tbody>
+    ${res.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.group)}</td><td>${esc(r.name)}</td><td class="${r.pass ? 'pass' : 'fail'}">${r.pass ? '✓ הצליחה' : '✗ נכשלה'}</td><td class="small">${esc(r.detail)}</td></tr>`).join('')}
+    </tbody></table></div>`;
+};
+function viewNotFound() { $('#view').innerHTML = `<div class="empty"><span class="big-emoji">🧭</span><p>הדף לא נמצא.</p><a class="btn btn-primary" href="#/">חזרה לדף הבית</a></div>`; }
+
+/* =========================================================================
+   Boot
+   ========================================================================= */
+async function initStorage() {
+  if (window.indexedDB) {
+    try {
+      const s = await IDBStore.open();
+      await s.put('meta', { id: '_probe', value: Date.now() });
+      await s.get('meta', '_probe');
+      return s;
+    } catch { /* fall back */ }
+  }
+  if (LSStore.available()) return new LSStore();
+  return new MemoryStore();
+}
+async function boot() {
+  S.store = await initStorage();
+  S.repo = makeRepo(S.store);
+  S.generalBase = readEmbeddedGeneral();
+  // admin's unpublished changes to the general data
+  const d = await S.repo.getMeta('generalDraft', null);
+  if (d && d.data) {
+    if ((S.generalBase.version || 1) > (d.baseVersion || 0)) {
+      if (d.exportedAt && (!d.changedAt || d.changedAt <= d.exportedAt)) await S.repo.setMeta('generalDraft', null);
+      else S.pendingRebase = d;
+    } else S.generalDraft = d;
+  }
+  S.general = deepClone(S.generalDraft ? S.generalDraft.data : S.generalBase);
+  await reloadMine();
+  S.admin = sessionGet('mrb-admin') === '1';
+  S.restoreDismissed = !!(await S.repo.getMeta('restoreDismissed', false));
+  const now = Date.now();
+  let firstUse = await S.repo.getMeta('firstUseAt', null);
+  if (!firstUse) { firstUse = new Date().toISOString(); await S.repo.setMeta('firstUseAt', firstUse); }
+  const lastChange = await S.repo.getMeta('lastChangeAt', null);
+  const lastBackup = await S.repo.getMeta('lastBackupAt', null);
+  const snooze = await S.repo.getMeta('backupSnoozeUntil', 0);
+  S.backupDue = !!(lastChange && S.mine.length && (!lastBackup || lastChange > lastBackup) && now - Date.parse(lastBackup || firstUse) > RECENT_DAYS * DAY && now > snooze);
+  renderShell();
+  await render();
+  // ask the browser not to evict our data (once)
+  if (S.store.kind === 'idb' && navigator.storage && navigator.storage.persist && !(await S.repo.getMeta('persistAsked', false))) {
+    try { await S.repo.setMeta('persistAsked', true); await navigator.storage.persist(); } catch { /* not supported */ }
+  }
+  storageEstimate().then(est => {
+    S.storageEst = est;
+    if (est && est.quota && est.usage / est.quota > 0.8 && S.route.view === 'home') render({ keepScroll: true });
+  });
+  if (S.pendingRebase) {
+    const keep = await confirmDialog('שינויים במאגר הכללי',
+      'נפתחה גרסה חדשה של הקובץ, אבל בדפדפן הזה יש שינויים במתכונים הכלליים שעדיין לא נכללו בשום קובץ. לשמור אותם (על בסיס הגרסה החדשה), או לעבור לגרסה החדשה בלי השינויים?',
+      'לשמור את השינויים שלי');
+    if (keep) { S.generalDraft = { ...S.pendingRebase, baseVersion: S.generalBase.version }; await S.repo.setMeta('generalDraft', S.generalDraft); S.general = deepClone(S.generalDraft.data); }
+    else { await S.repo.setMeta('generalDraft', null); }
+    S.pendingRebase = null;
+    render({ keepScroll: true });
+  }
+}
+boot().catch(e => {
+  const shell = document.getElementById('shell');
+  if (shell) shell.innerHTML = `<div class="boot"><p>לא הצלחנו לפתוח את ספר המתכונים: ${esc(e && e.message || e)}</p></div>`;
+});
+</script>
+</body>
+</html>

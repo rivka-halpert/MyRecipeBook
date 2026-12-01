@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens: warm cookbook palette ---------- */
+@theme {
+  --color-cream: #faf7f0;
+  --color-beige: #ede4d8;
+  --color-beige-dark: #e0d4c3;
+  --color-sage: #a8b5a0;
+  --color-sage-dark: #7f8f76;
+  --color-sage-light: #dfe5da;
+  --color-rose: #d9b9b2;
+  --color-rose-dark: #b98c82;
+  --color-rose-light: #f3e6e2;
+  --color-brown: #796657;
+  --color-brown-dark: #5e4e42;
+  --color-ink: #38332e;
+  --color-ink-soft: #6b625a;
+  --color-paper: #fffdf9;
+  --color-danger: #b4574a;
+
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-display-serif), Georgia, serif;
+
+  --radius-card: 1.25rem;
+  --shadow-soft: 0 1px 2px rgb(56 51 46 / 0.04), 0 4px 16px rgb(56 51 46 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(56 51 46 / 0.05), 0 12px 32px rgb(56 51 46 / 0.1);
+
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pop: pop 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.25);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-rose-light);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sage-dark);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+  input[type="number"]::-webkit-inner-spin-button {
+    opacity: 0.4;
+  }
+}
+
+@layer components {
+  .card {
+    background: var(--color-paper);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+  }
+  .field {
+    width: 100%;
+    border-radius: 0.875rem;
+    border: 1px solid var(--color-beige-dark);
+    background: var(--color-paper);
+    padding: 0.7rem 0.95rem;
+    color: var(--color-ink);
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .field::placeholder {
+    color: #a99d91;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-sage-dark);
+    box-shadow: 0 0 0 3px rgb(168 181 160 / 0.35);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+  }
+  .hint {
+    font-size: 0.85rem;
+    color: var(--color-ink-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Print: a clean single recipe page ---------- */
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+  body {
+    background: white;
+    font-size: 11pt;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .card {
+    box-shadow: none;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+}
