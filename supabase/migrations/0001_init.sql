@@ -139,15 +139,20 @@ revoke all on function public.save_recipe(uuid, jsonb, boolean, timestamptz) fro
 
 -- ---------- default categories ----------
 
-insert into public.categories (name, group_name, icon, is_default, sort_order) values
-  ('סלטים', 'shabbat', 'salad', true, 0),
-  ('מנות עיקריות', 'shabbat', 'drumstick', true, 1),
-  ('תוספות', 'shabbat', 'wheat', true, 2),
-  ('מנה אחרונה', 'shabbat', 'cake', true, 3),
-  ('ארוחת בוקר', 'weekday', 'coffee', true, 4),
-  ('ארוחת צהריים', 'weekday', 'soup', true, 5),
-  ('ארוחת ערב', 'weekday', 'moon', true, 6)
-on conflict (group_name, name) do nothing;
+-- "where not exists" instead of "on conflict": 0003 replaces the (group_name, name) unique constraint,
+-- and this file must stay safe to re-run after that.
+insert into public.categories (name, group_name, icon, is_default, sort_order)
+select v.name, v.group_name, v.icon, true, v.sort_order
+from (values
+  ('סלטים', 'shabbat', 'salad', 0),
+  ('מנות עיקריות', 'shabbat', 'drumstick', 1),
+  ('תוספות', 'shabbat', 'wheat', 2),
+  ('מנה אחרונה', 'shabbat', 'cake', 3),
+  ('ארוחת בוקר', 'weekday', 'coffee', 4),
+  ('ארוחת צהריים', 'weekday', 'soup', 5),
+  ('ארוחת ערב', 'weekday', 'moon', 6)
+) as v(name, group_name, icon, sort_order)
+where not exists (select 1 from public.categories c where c.group_name = v.group_name and c.name = v.name);
 
 -- ---------- image storage ----------
 
